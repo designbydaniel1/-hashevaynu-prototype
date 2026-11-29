@@ -29,6 +29,8 @@
             series: SERIES_OF[p.category] || (/mishnah berurah/i.test(p.title) ? 'mb' : /moonlight/i.test(p.title) ? 'me' : 'other'),
             speaker: /dov elias/i.test(p.title + t.title) ? 'R’ Dov Elias' : 'Rabbi Avi Zakutinsky' };
           if (known && !known.uploaded) known.uploaded = t.uploaded;
+          // Shiurim from the podcast feed get their playlist's cover too.
+          if (known && !known.art) known.art = t.artwork || p.artwork;
           if (!known) { if (e.series === 'other') { e.badge = p.badge; e.tint = p.color; } e.art = t.artwork || p.artwork; byId[t.id] = e; }
           e.cover = e.cover || t.artwork || p.artwork || d.avatar;
           return e;
@@ -272,7 +274,7 @@
       ${liveAnnouncements().filter((a) => !S.dismissed.includes(a.id)).map((a) => `<div class="pad" style="margin-top:16px">${annTile(a, true)}</div>`).join('')}
       ${latest ? `<div class="pad" style="margin-top:16px"><div class="card-accent">
         <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.85"><b style="letter-spacing:.08em;text-transform:uppercase">Latest shiur</b><span>${fmtDate(latest.date)} · ${fmtMin(latest.dur)}</span></div>
-        <div style="font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.01em">${esc(latest.title)}</div>
+        <div style="display:flex;align-items:center;gap:14px"><div style="flex:none;border-radius:14px;padding:2px;background:rgba(255,255,255,.35)">${tile(latest, 64)}</div><div style="flex:1;min-width:0;font-size:22px;line-height:27px;font-weight:800;letter-spacing:-.01em">${esc(latest.title)}</div></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;opacity:.9">${esc(latest.speaker || '')}</span>
           <button class="pill white" style="height:40px;padding:0 16px 0 12px;flex:none" data-act="play" data-arg="${latest.id}">${S.current === latest.id && S.playing ? I.pause(16) + 'Pause' : I.play(16) + 'Play'}</button></div>
       </div></div>` : ''}
