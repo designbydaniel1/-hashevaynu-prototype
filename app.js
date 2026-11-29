@@ -540,10 +540,11 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       ['Simcha Hall Rentals', '917-415-3536', 'S', 'var(--accent)', 'url', 'tel:9174153536'],
       ['Directions', '144-49 72nd Drive, Flushing, NY 11367', 'D', 'var(--accent)', 'directions', '']]],
     ['Follow', [
-      ['YouTube', '', 'YT', '#B91C1C', 'url', 'https://www.youtube.com/@Hashevaynu'],
-      ['Instagram', '', 'IG', '#BE185D', 'url', 'https://www.instagram.com/hashevaynu4u'],
+      ['SoundCloud', '', 'SC', '#EA580C', 'url', 'https://soundcloud.com/user-964674366-190790323'],
       ['Spotify', '', 'SP', '#15803D', 'url', 'https://open.spotify.com/show/27smcGB1c2EglhPtJs7N6X'],
-      ['Apple Podcasts', '', 'AP', '#7E22CE', 'url', 'https://podcasts.apple.com/us/podcast/hashevaynu-daf-yomi-shiurims/id1515644306']]]
+      ['Apple Podcasts', '', 'AP', '#7E22CE', 'url', 'https://podcasts.apple.com/us/podcast/hashevaynu-daf-yomi-shiurims/id1515644306'],
+      ['Instagram', '', 'IG', '#BE185D', 'url', 'https://www.instagram.com/hashevaynu4u'],
+      ['YouTube', '', 'YT', '#B91C1C', 'url', 'https://www.youtube.com/@Hashevaynu']]]
   ];
 
   // Donate page, from hashevaynu.org/donate.
