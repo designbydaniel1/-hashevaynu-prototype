@@ -61,7 +61,7 @@
   const SPEAKERS = [
     { id: 'avi', name: 'Rabbi Avi Zakutinsky', initials: 'AZ', topics: 'Daf Yomi, Halacha, Semicha', photo: 'https://images.squarespace-cdn.com/content/v1/5d6b53a89e0b8f0001645836/1603762635352-UFOM3MG8PY7K2ZLZURSJ/image-asset.png?format=500w',
       bio: 'Rabbi Avi Zakutinsky is the author of the Hebrew Seforim Umekareiv Biyamin (3 volumes) on halachic questions posed to those in kiruv and The Gates of Joy, an English Sefer on the laws and customs of the Jewish wedding. He currently teaches at Yeshivas Hashevaynu in Queens.',
-      links: [['Email Rabbi Avi', 'mailto:avizakutinsky@gmail.com'], ['Halacha blog', 'https://halachablog.com'], ['TorahAnytime', 'https://torahanytime.com/speakers/820'], ['YUTorah', 'https://www.yutorah.org']],
+      links: [['Email Rabbi Avi', 'mailto:avizakutinsky@gmail.com'], ['Halacha blog', 'https://halachablog.com'], ['TorahAnytime', 'https://torahanytime.com/speakers/820'], ['YUTorah', 'https://www.yutorah.org/search/?teacher=83196']],
       match: (t) => !/dov elias|moonlight|nesivos|chovas|rabbi zakutinsky/i.test(t),
       books: [
         { title: 'Umekareiv Biyamin', he: 'ומקרב בימין', sub: 'Sefer on Kiruv · 3 volumes · Hebrew', cover: 'https://images.squarespace-cdn.com/content/v1/5d6b53a89e0b8f0001645836/1625371110395-A59GWHERKS6YNP6XSK5C/WhatsApp+Image+2021-07-03+at+11.45.10+PM.jpeg?format=500w',
@@ -473,7 +473,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
           <p class="row-meta" style="font-size:14px">${lists.length ? lists.length + ' playlists · ' + lists.reduce((n, p) => n + p.trackCount, 0).toLocaleString() + ' shiurim' : esc(sp.topics)}</p>
         </div>
         <p style="font-size:15px;line-height:23px;margin-top:16px">${esc(sp.bio)}</p>
-        ${sp.links.length ? `<div class="link-list">${sp.links.map(([l, u]) => { const mail = u.startsWith('mailto:'); const sub = mail ? u.slice(7).split('?')[0] : u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+        ${sp.links.length ? `<div class="link-list">${sp.links.map(([l, u]) => { const mail = u.startsWith('mailto:'); const sub = mail ? u.slice(7).split('?')[0] : u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
           return `<a class="link-row" href="${esc(u)}" target="_blank" rel="noopener"><span class="link-ico" aria-hidden="true">${mail
             ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>'
             : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg>'}</span>
