@@ -473,7 +473,12 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
           <p class="row-meta" style="font-size:14px">${lists.length ? lists.length + ' playlists · ' + lists.reduce((n, p) => n + p.trackCount, 0).toLocaleString() + ' shiurim' : esc(sp.topics)}</p>
         </div>
         <p style="font-size:15px;line-height:23px;margin-top:16px">${esc(sp.bio)}</p>
-        ${sp.links.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">${sp.links.map(([l, u]) => `<a class="chip" style="display:inline-flex;align-items:center" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>` : ''}
+        ${sp.links.length ? `<div class="link-list">${sp.links.map(([l, u]) => { const mail = u.startsWith('mailto:'); const sub = mail ? u.slice(7).split('?')[0] : u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+          return `<a class="link-row" href="${esc(u)}" target="_blank" rel="noopener"><span class="link-ico" aria-hidden="true">${mail
+            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg>'}</span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">${esc(l)}</span><span class="row-meta">${esc(sub)}</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--chevron)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>`; }).join('')}</div>` : ''}
       </div>
       ${other.length ? `<div class="sec-head" style="margin-top:28px"><h2 class="h2">Playlists <span class="muted" style="font-size:15px;font-weight:500">${other.length}</span></h2></div>
         <div class="hscroll" style="align-items:flex-start">${other.map((p) => plCard(p, 140)).join('')}</div>` : ''}

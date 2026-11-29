@@ -249,6 +249,12 @@ img.art { display: block; }
 .segmented button { height: 30px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text); }
 .segmented button[aria-selected="true"] { background: var(--surface); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
 
+/* Speaker links: a grouped list with an icon, the site or email, and an outbound arrow. */
+.link-list { margin-top: 16px; border-radius: 16px; background: var(--surface); overflow: hidden; }
+.link-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--sep); color: var(--text); }
+.link-row:last-child { border-bottom: 0; }
+.link-ico { width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--glass-sel); color: var(--accent-text); display: flex; align-items: center; justify-content: center; }
+
 /* More tab footer: a feedback card, then the app version and design credit. */
 .feedback-card { margin-top: 26px; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface); color: var(--text); }
 .feedback-icon { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--glass-sel); color: var(--accent-text); display: flex; align-items: center; justify-content: center; }
