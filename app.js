@@ -240,6 +240,7 @@
         <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)">Announcement</span>
         <span style="font-size:17px;line-height:21px;font-weight:800;letter-spacing:-.01em">${esc(a.title)}</span>
         ${a.body ? `<span style="font-size:14px;line-height:19px;color:var(--text2);white-space:pre-line">${esc(a.body)}</span>` : ''}
+        ${a.cta ? `<button data-act="annCta" data-arg="${esc(a.id)}" class="pill" style="align-self:flex-start;margin-top:6px;height:34px;padding:0 16px;border-radius:17px;background:var(--accent);color:#fff;font-size:14px;font-weight:700">${esc(a.cta.label)}</button>` : ''}
       </div>
       ${dismissible ? `<button data-act="dismissAnn" data-arg="${esc(a.id)}" aria-label="Hide announcement" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--text2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>` : ''}`;
     const style = 'position:relative;display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--surface);box-shadow:0 1px 3px rgba(60,50,30,.08),0 0 0 1px var(--border);text-align:left;color:var(--text)';
@@ -250,12 +251,12 @@
     const a = ANN.find((x) => x.id === S.annOpen); if (!a) return '';
     return `<div class="ann-view${enter('ann', a.id)}" role="dialog" aria-modal="true" aria-label="${esc(a.title)}">
       <button class="icon-btn ann-close" data-act="closeAnn" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-      <div class="ann-scroll">
+      <div class="ann-scroll${a.cta ? ' has-cta' : ''}">
         ${a.image ? `<img src="${esc(a.image)}?format=1000w" alt="${esc(a.title)}" style="width:100%;border-radius:18px;display:block;background:var(--fill)">` : ''}
         <h2 style="font-size:24px;line-height:29px;font-weight:800;letter-spacing:-.01em;margin-top:18px">${esc(a.title)}</h2>
         ${a.body ? `<p style="font-size:16px;line-height:23px;color:var(--text2);white-space:pre-line;margin-top:6px">${esc(a.body)}</p>` : ''}
-        ${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" class="pill" style="margin-top:18px;height:50px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;justify-content:center">Learn more</a>` : ''}
-      </div></div>`;
+      </div>
+      ${a.cta ? `<div class="ann-cta"><button data-act="annCta" data-arg="${esc(a.id)}" class="pill">${esc(a.cta.label)}</button></div>` : ''}</div>`;
   };
 
   // ---------- Screens ----------
@@ -823,6 +824,12 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   // ---------- Actions ----------
   const go = (where) => { S.stack.push(where); if (where.startsWith('masechta')) S.masShown = null; render(); };
   const A = {
+    // "donate" opens the app's Donate page; anything else opens the link.
+    annCta: (id) => {
+      const a = ANN.find((x) => x.id === id); if (!a || !a.cta) return;
+      if (a.cta.action === 'donate') { S.annOpen = null; S.playerOpen = false; S.tab = 'more'; S.stack = ['donate']; render(); }
+      else window.open(a.cta.url, '_blank', 'noopener');
+    },
     openAnn: (id) => { S.annOpen = id; render(); },
     closeAnn: () => { S.annOpen = null; render(); },
     dismissAnn: (id) => { S.dismissed = [...S.dismissed.filter((x) => ANN.some((a) => a.id === x)), id]; persist(); render(); },
