@@ -9,6 +9,13 @@
   // Real SoundCloud playlists, synced every 6 hours into the app repository.
   const PLAYLISTS_URL = 'https://raw.githubusercontent.com/designbydaniel1/hashevaynu-ios/main/data/playlists.json';
   let PL = null; // { categories, playlists }
+  // Weekly announcement, synced from hashevaynu.org/push. Each one hides the day after its date.
+  const ANNOUNCEMENT_URL = 'https://raw.githubusercontent.com/designbydaniel1/hashevaynu-ios/main/data/announcement.json';
+  let ANN = [];
+  function loadAnnouncement() {
+    return fetch(ANNOUNCEMENT_URL, { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null)
+      .then((d) => { ANN = (d && d.announcements) || []; render(); }).catch(() => {});
+  }
   const plById = {};
   const SERIES_OF = { daf: 'daf' };
   function loadPlaylists() {
@@ -112,12 +119,12 @@
     saved: EP.filter((e, i) => i === 4 || i === 9).map((e) => e.id),
     positions: seedPositions, finished: dafEps.slice(3, 6).map((e) => e.id),
     rate: 1, sleep: 0, dl: {}, smart: true, alerts: true, follow: true, remind: true, autodl: true,
-    theme: 'system', query: '', scope: 'all',
+    theme: 'system', query: '', scope: 'all', dismissed: [],
     mas: today.mas === 'Bechoros' ? 'current' : 'bechoros', sel: null, overrides: {}, siyum: false,
     notif: { freq: '3', days: [0, 2, 4], time: 2, news: true, events: true, daf: true, sponsor: false }
   }, saved0, { stack: [], playerOpen: false, playing: false, sel: null, siyum: false, query: '' });
   const persist = () => {
-    const keep = ['alerts', 'saved', 'positions', 'finished', 'rate', 'smart', 'follow', 'remind', 'autodl', 'theme', 'notif', 'overrides', 'current', 'dl'];
+    const keep = ['alerts', 'saved', 'positions', 'finished', 'rate', 'smart', 'follow', 'remind', 'autodl', 'theme', 'notif', 'overrides', 'current', 'dl', 'dismissed'];
     try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(keep.map((k) => [k, S[k]])))); } catch (e) { /* storage unavailable */ }
   };
   const applyTheme = () => {
@@ -223,6 +230,22 @@
     return (PL ? Object.values(byId) : EP).filter((e) => (e.date || '') >= cutoff).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   };
 
+  // ---------- Announcement tile ----------
+  const localDay = () => new Date().toLocaleDateString('en-CA');
+  const liveAnnouncements = () => ANN.filter((a) => !a.showUntil || a.showUntil >= localDay());
+  const annTile = (a, dismissible) => {
+    const w = 84, h = Math.min(112, Math.round(w / (a.imageAspect || 1)));
+    const inner = `${a.image ? `<img src="${esc(a.image)}?format=300w" alt="" style="width:${w}px;height:${h}px;flex:none;border-radius:12px;object-fit:cover;background:var(--fill)">` : ''}
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-right:${dismissible ? 28 : 0}px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)">Announcement</span>
+        <span style="font-size:17px;line-height:21px;font-weight:800;letter-spacing:-.01em">${esc(a.title)}</span>
+        ${a.body ? `<span style="font-size:14px;line-height:19px;color:var(--text2);white-space:pre-line">${esc(a.body)}</span>` : ''}
+      </div>
+      ${dismissible ? `<button data-act="dismissAnn" data-arg="${esc(a.id)}" aria-label="Hide announcement" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--text2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>` : ''}`;
+    const style = 'position:relative;display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--surface);box-shadow:0 1px 3px rgba(60,50,30,.08),0 0 0 1px var(--border);text-align:left;color:var(--text)';
+    return a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="${style}">${inner}</a>` : `<div style="${style}">${inner}</div>`;
+  };
+
   // ---------- Screens ----------
   const screens = {};
 
@@ -233,6 +256,7 @@
     const latest = (PL ? Object.values(byId) : EP).reduce((a, e) => (!a || when(e) > when(a) ? e : a), null);
     return `<div class="screen"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="main">
       <div class="pad" style="padding-right:64px"><h1 class="title">Hashevaynu</h1><p class="sub">${PL ? PL.playlists.length + ' playlists · ' + PL.playlists.reduce((n, p) => n + p.trackCount, 0).toLocaleString() + ' shiurim' : 'Shiurim from Rabbi Avi Zakutinsky and R’ Dov Elias'}</p></div>
+      ${liveAnnouncements().filter((a) => !S.dismissed.includes(a.id)).map((a) => `<div class="pad" style="margin-top:16px">${annTile(a, true)}</div>`).join('')}
       ${latest ? `<div class="pad" style="margin-top:16px"><div class="card-accent">
         <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.85"><b style="letter-spacing:.08em;text-transform:uppercase">Latest shiur</b><span>${fmtDate(latest.date)} · ${fmtMin(latest.dur)}</span></div>
         <div style="font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.01em">${esc(latest.title)}</div>
@@ -510,6 +534,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   ];
   screens.more = () => `<div class="screen grouped"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="more"><div class="pad">
     <h1 class="title" style="margin-bottom:14px">More</h1>
+    ${liveAnnouncements().map((a) => `<div style="margin-bottom:12px">${annTile(a, false)}</div>`).join('')}
     <a href="https://www.hashevaynu.org/donate" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--accent);color:#fff">
       <div style="width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">${I.heart}</div>
       <div style="flex:1"><div style="font-size:17px;font-weight:700">Support Hashevaynu</div><div style="font-size:13px;opacity:.88">Sponsor the Daf · $36/week or $100/month</div></div></a>
@@ -748,6 +773,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   // ---------- Actions ----------
   const go = (where) => { S.stack.push(where); if (where.startsWith('masechta')) S.masShown = null; render(); };
   const A = {
+    dismissAnn: (id) => { S.dismissed = [...S.dismissed.filter((x) => ANN.some((a) => a.id === x)), id]; persist(); render(); },
     tab: (k) => { if (k === 'daf' && S.tab === 'daf' && !S.stack.length) S.dafTab = 'today'; S.tab = k; S.stack = []; S.sel = null; render(); const el = app.querySelector('.scroll'); if (el) el.scrollTop = 0; },
     go: (w) => { S.plShow = 60; S.plOldest = false; go(w); },
     back: () => { S.stack.pop(); S.sel = null; render(); },
@@ -803,4 +829,5 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   });
   render();
   loadPlaylists();
+  loadAnnouncement();
 })();
