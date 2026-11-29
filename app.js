@@ -527,7 +527,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       <div class="pad" style="padding-bottom:10px"><h1 class="title">Saved</h1><p class="sub">${items.length === 1 ? '1 shiur' : items.length + ' shiurim'} saved for later</p></div>
       ${items.length ? items.map(epRow).join('') : `<div style="margin-top:110px;padding:0 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
         <div style="width:72px;height:72px;border-radius:36px;background:var(--save-bg);color:var(--save);display:flex;align-items:center;justify-content:center">${I.bookmark(false, 32)}</div>
-        <h2 style="font-size:20px;font-weight:700;margin-top:6px">Nothing saved yet</h2><p class="muted" style="font-size:15px;line-height:22px">Tap the bookmark on any shiur to save it for later.</p></div>`}
+        <h2 style="font-size:20px;font-weight:700;margin-top:6px">Nothing saved yet</h2><p class="muted" style="font-size:15px;line-height:22px">Tap the bookmark in the player to save a shiur for later.</p></div>`}
     ${searchBtn()}</div></div>`;
   };
 
