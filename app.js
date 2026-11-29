@@ -239,7 +239,7 @@
     const w = 84, h = Math.min(112, Math.round(w / (a.imageAspect || 1)));
     const inner = `${a.image ? `<img src="${esc(a.image)}?format=300w" alt="" style="width:${w}px;height:${h}px;flex:none;border-radius:12px;object-fit:cover;background:var(--fill)">` : ''}
       <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-right:${dismissible ? 28 : 0}px">
-        <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)">Announcement</span>
+        ${dismissible ? '' : `<span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)">Announcement</span>`}
         <span style="font-size:17px;line-height:21px;font-weight:800;letter-spacing:-.01em">${esc(a.title)}</span>
         ${a.body ? `<span style="font-size:14px;line-height:19px;color:var(--text2);white-space:pre-line">${esc(a.body)}</span>` : ''}
         ${a.cta ? `<button data-act="annCta" data-arg="${esc(a.id)}" class="pill" style="align-self:flex-start;margin-top:6px;height:34px;padding:0 16px;border-radius:17px;background:var(--accent);color:#fff;font-size:14px;font-weight:700">${esc(a.cta.label)}</button>` : ''}
