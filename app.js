@@ -191,12 +191,10 @@
   ];
 
   // ---------- Shared pieces ----------
-  // iOS 26 tab bar: the tabs in one glass capsule, and Search as its own round glass button at the end.
   const tabbar = () => `<nav class="tabbar" aria-label="Tabs">${TABS.map(([k, label, icon]) =>
-    `<button class="tab" data-act="tab" data-arg="${k}" aria-label="${label}" ${S.tab === k ? 'aria-current="page"' : ''}>${icon}<span class="tab-label">${label}</span></button>`).join('')}</nav>
-    <button class="search-tab" data-act="go" data-arg="search" aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>`;
-  // Search lives in the tab bar now, so screens no longer have their own search button.
-  const searchBtn = () => '';
+    `<button class="tab" data-act="tab" data-arg="${k}" aria-label="${label}" ${S.tab === k ? 'aria-current="page"' : ''}>${icon}<span class="tab-label">${label}</span></button>`).join('')}</nav>`;
+  // Search opens from a glass button at the top right of each screen (the tab bar is full enough).
+  const searchBtn = (onAccent) => `<button class="icon-btn search-btn" data-act="go" data-arg="search" aria-label="Search" ${onAccent ? 'style="background:rgba(255,255,255,0.18);color:#fff"' : ''}>${I.search}</button>`;
   const backBtn = (label) => `<button class="back" data-act="back">${I.back}${esc(label)}</button>`;
 
   const epRow = (e) => {
@@ -649,21 +647,23 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   // in a glass capsule that sits just above the keyboard, with a round close button beside it.
   // On a computer there is no keyboard, so the preview draws one to show the real layout.
   const fakeKeyboard = () => {
-    const row = (keys, pad = 0) => `<div class="kb-row" style="padding:0 ${pad}px">${keys.split('').map((k) => `<span class="kb-key">${k}</span>`).join('')}</div>`;
+    // The keys really type into the search field (a phone uses its own keyboard instead).
+    const key = (k, cls = '', label = k, style = '') => `<button type="button" class="kb-key ${cls}" data-act="kbKey" data-arg="${k}" tabindex="-1" style="${style}">${label}</button>`;
+    const row = (keys, pad = 0) => `<div class="kb-row" style="padding:0 ${pad}px">${keys.split('').map((k) => key(k)).join('')}</div>`;
     return `<div class="kb" aria-hidden="true">${row('qwertyuiop')}${row('asdfghjkl', 18)}
-      <div class="kb-row"><span class="kb-key kb-mod">⇧</span>${'zxcvbnm'.split('').map((k) => `<span class="kb-key">${k}</span>`).join('')}<span class="kb-key kb-mod">⌫</span></div>
-      <div class="kb-row"><span class="kb-key kb-mod" style="flex:1.3">123</span><span class="kb-key" style="flex:5">space</span><span class="kb-key kb-go" style="flex:1.8">search</span></div></div>`;
+      <div class="kb-row">${key('shift', 'kb-mod', '⇧')}${'zxcvbnm'.split('').map((k) => key(k)).join('')}${key('del', 'kb-mod', '⌫')}</div>
+      <div class="kb-row">${key('123', 'kb-mod', '123', 'flex:1.3')}${key(' ', '', 'space', 'flex:5;font-size:16px')}${key('go', 'kb-go', 'search', 'flex:1.8')}</div></div>`;
   };
   const noRealKeyboard = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   screens.search = () => `<div class="screen search-screen${noRealKeyboard() ? ' with-kb' : ''}">
-    <div class="scroll" id="results-wrap" style="bottom:var(--search-bottom)">
-      <div class="pad"><h1 class="title" style="margin-bottom:12px">Search</h1>
-        <div role="tablist" aria-label="Search in" class="segmented">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button role="tab" aria-selected="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div></div>
-      <div id="results" style="margin-top:12px">${searchResults()}</div></div>
+    <div class="scope-bar"><div role="tablist" aria-label="Search in" class="scope-capsule glass">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button role="tab" aria-selected="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div></div>
+    <div class="scroll" id="results-wrap" style="bottom:0;padding-top:calc(var(--top) + 64px);padding-bottom:calc(var(--search-bottom) + 12px)">
+      <div id="results">${searchResults()}</div></div>
     <div class="search-dock">
       <label class="search-field glass">${I.search}
         <input id="q" type="search" enterkeyhint="search" value="${esc(S.query)}" placeholder="Shiurim, dafim, playlists" aria-label="Search shiurim, dafim and playlists" autocomplete="off" autocorrect="off" spellcheck="false">
-        <button type="button" class="search-clear" data-act="clearSearch" aria-label="Clear text"${S.query ? '' : ' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fill)" stroke-width="2.2" stroke-linecap="round"/></svg></button></label>
+        <button type="button" class="search-clear" data-act="clearSearch" aria-label="Clear text"${S.query ? '' : ' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fill)" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <span class="search-mic" aria-hidden="true"${S.query ? ' hidden' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></label>
       <button class="search-close glass" data-act="back" aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     ${noRealKeyboard() ? fakeKeyboard() : ''}</div>`;
@@ -671,9 +671,19 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   const searchResults = () => {
     const q = S.query.trim().toLowerCase();
     if (!q) {
-      // Like iOS: a "Recent" list of past searches until you type.
-      return `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 16px 4px"><h2 style="font-size:20px;font-weight:700">Recent</h2></div>
-        ${[today.mas, 'Basar B’Chalav', 'moonLight', 'Chanukah'].map((r) => `<button data-act="searchFor" data-arg="${esc(r)}" style="width:100%;display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;text-align:left;border-bottom:1px solid var(--sep);color:var(--text)"><span style="color:var(--text2)">${I.search}</span><span style="flex:1;font-size:16px">${esc(r)}</span></button>`).join('')}`;
+      // Like Apple Podcasts: browse tiles until you type.
+      const glyph = {
+        book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>',
+        flame: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.5 2 3 0-3-.5-5.5.5-8z"/>',
+        scroll: '<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M9 9h6M9 13h6"/>',
+        light: '<circle cx="12" cy="10" r="5"/><path d="M10 17h4M10.5 20h3"/>',
+        voice: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'
+      };
+      const tiles = [['Daf Yomi', 'var(--accent)', 'book', 'tab', 'daf'], ['Halacha', '#0F6B5C', 'scroll', 'go', 'section:halacha'],
+        ['Machshava & Mussar', '#4C3A8C', 'light', 'go', 'section:machshava'], ['Yomim Tovim', '#B4531A', 'flame', 'go', 'section:yomtov'],
+        ['Gemara', '#1F5F8B', 'book', 'go', 'section:gemara'], ['Speakers', '#475569', 'voice', 'tab', 'series']];
+      return `<div class="browse">${tiles.map(([l, c, g, a, arg]) => `<button class="browse-tile" style="background:${c}" data-act="${a}" data-arg="${arg}">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[g]}</svg><span>${l}</span></button>`).join('')}</div>`;
     }
     const has = (...xs) => xs.some((x) => String(x).toLowerCase().includes(q));
     const want = (k) => S.scope === 'all' || S.scope === k;
@@ -749,7 +759,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     const q = document.getElementById('q');
     // Opening search focuses the field right away, inside the tap, so the iPhone keyboard comes up.
     if (q) {
-      q.addEventListener('input', () => { S.query = q.value; document.getElementById('results').innerHTML = searchResults(); const c = app.querySelector('.search-clear'); if (c) c.hidden = !q.value; });
+      q.addEventListener('input', () => { S.query = q.value; document.getElementById('results').innerHTML = searchResults(); const c = app.querySelector('.search-clear'); if (c) c.hidden = !q.value; const m = app.querySelector('.search-mic'); if (m) m.hidden = !!q.value; });
       q.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') q.blur(); });
       q.focus({ preventScroll: true });
       // On a phone, keep the search field just above the real keyboard as it opens and closes.
@@ -918,6 +928,14 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     searchFor: (q) => { S.query = q; if (route()[0] === 'search') { render(); } else go('search'); },
     scope: (k) => { S.scope = k; render(); },
     clearSearch: () => { S.query = ''; render(); },
+    kbKey: (k) => {
+      const q = document.getElementById('q'); if (!q) return;
+      if (k === 'del') q.value = q.value.slice(0, -1);
+      else if (k === 'go' ) { q.blur(); return; }
+      else if (k === 'shift' || k === '123') return;
+      else q.value += k;
+      q.dispatchEvent(new Event('input')); q.focus({ preventScroll: true });
+    },
     dafTab: (k) => { S.dafTab = k; S.mapOpen = false; S.sel = null; render(); const el = app.querySelector('.scroll'); if (el) el.scrollTop = 0; },
     openMap: (k) => { S.mapOpen = true; S.mas = k; S.masShown = k; S.sel = null; render(); const el = app.querySelector('.scroll'); if (el) el.scrollTop = 0; },
     mapList: () => { S.mapOpen = false; S.sel = null; render(); },
