@@ -76,7 +76,7 @@
       ] },
     { id: 'yehuda', name: 'Rabbi Yehuda Zakutinsky', initials: 'YZ', topics: 'Founding Director', photo: 'https://images.squarespace-cdn.com/content/v1/5d6b53a89e0b8f0001645836/1603768842375-01HDXFIZO93S2S4IKKOC/Rabbi+Yehuda+Zakutinsky.png?format=500w',
       bio: 'Rabbi Yehuda Zakutinsky is the founding Director of Hashevaynu. He is one of the pioneers of the kiruv movement and a leading authority on Jewish outreach. Hashevaynu’s ultimate goal is to make all Jews who pass through its doors feel like cherished members of the family who know that their problems are our problems and their joys are our joys.',
-      links: [], match: (t) => /rabbi zakutinsky/i.test(t), books: [] },
+      links: [['Email Rabbi Yehuda', 'mailto:hashevaynu4u@gmail.com']], match: (t) => /rabbi zakutinsky/i.test(t), books: [] },
     { id: 'dov', name: 'R’ Dov Elias', initials: 'DE', topics: 'moonLight of Emuna, Chassidus', photo: 'https://images.squarespace-cdn.com/content/v1/5d6b53a89e0b8f0001645836/1603752858225-0HQKCIQ0S2T5YX6BYS31/image-asset.png?format=500w',
       bio: 'R’ Dov Elias is an attorney by training, a real estate investor by trade, but his passion is in chesed and teaching. He is a lecturer at Hashevaynu in Queens, NY, a Daf Yomi maggid shiur, and the translator and adaptor of the Light of Emuna. The “moonLight of Emuna” recordings developed out of a weekly shiur he gives: in each, he draws on ideas from the sefarim hakedoshim to craft a relevant message for the week.',
       links: [['The Light of Emuna', 'https://www.tloe.us']], match: (t) => /dov elias|moonlight|nesivos|chovas/i.test(t), books: [] }
