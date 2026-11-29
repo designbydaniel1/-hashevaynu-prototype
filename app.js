@@ -696,10 +696,10 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
         <button class="icon-btn" style="width:80px;height:80px;border-radius:40px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.2)" data-act="toggle" aria-label="${S.playing ? 'Pause' : 'Play'}">${S.playing ? I.pause(32) : I.play(32)}</button>
         <button class="icon-btn" style="width:52px;height:52px;background:none;color:var(--text)" data-act="skip" data-arg="30" aria-label="Forward 30 seconds">${I.skip(1, 30, 34)}</button></div>
       <div style="margin-top:auto;padding-top:22px;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
-        <button class="icon-row-btn" style="color:${saved ? 'var(--save)' : 'var(--text)'}" data-act="save" data-arg="${e.id}" aria-label="${saved ? 'Remove from Saved' : 'Save for later'}" aria-pressed="${saved}">${I.bookmark(saved, 24)}</button>
         <button class="icon-row-btn" data-act="share" data-arg="${e.id}" aria-label="Share">${I.share.replace(/20/g, '24')}</button>
-        <button class="icon-row-btn" style="font-size:16px;font-weight:800" data-act="rate" aria-label="Playback speed ${S.rate}×">${S.rate}×</button>
         <button class="icon-row-btn" style="color:${dl === 2 ? 'var(--accent-text)' : 'var(--text)'}" data-act="download" aria-label="${['Download', 'Downloading', 'Downloaded, tap to remove'][dl]}">${dl === 1 ? '<span class="mini-spin" aria-hidden="true"></span>' : dl === 2 ? I.check(24) : I.dl.replace(/20/g, '24')}</button>
+        <button class="icon-row-btn" style="color:${saved ? 'var(--save)' : 'var(--text)'}" data-act="save" data-arg="${e.id}" aria-label="${saved ? 'Remove from Saved' : 'Save for later'}" aria-pressed="${saved}">${I.bookmark(saved, 24)}</button>
+        <button class="icon-row-btn" style="font-size:16px;font-weight:800" data-act="rate" aria-label="Playback speed ${S.rate}×">${S.rate}×</button>
       </div>
     </div>`;
   };
