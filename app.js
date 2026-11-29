@@ -568,6 +568,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
 
     <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
       <div style="font-size:17px;font-weight:700">Send a check</div>
+      <p style="font-size:14px;line-height:20px;color:var(--text2)">Make checks payable to <b style="color:var(--text)">Hashevaynu</b> and mail to:</p>
       <p style="font-size:15px;line-height:21px">Hashevaynu<br><span style="color:var(--text2)">144-49 72nd Drive<br>Flushing, NY 11367</span></p>
       <button class="pill" data-act="copyAddr" data-arg="Hashevaynu, 144-49 72nd Drive, Flushing, NY 11367" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Copy address</button>
     </div>
