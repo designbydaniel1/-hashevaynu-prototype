@@ -559,7 +559,6 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
         <div style="flex:1"><div style="font-size:17px;font-weight:700">Donate with Zelle</div><div style="font-size:13px;color:var(--text2)">Free and immediate</div></div></div>
       <p style="font-size:14px;line-height:20px;color:var(--text2)">In your bank’s app, send to <b style="color:var(--text)">${DONATE.zelle}</b>.</p>
       <button class="pill" data-act="copy" data-arg="${DONATE.zelle}" style="height:46px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;justify-content:center">Copy Zelle email</button>
-      <a href="${DONATE.zelleRecurring}" target="_blank" rel="noopener" class="link" style="font-size:14px">How to set up recurring Zelle donations</a>
     </div>
 
     <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
@@ -567,7 +566,6 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
         <div style="flex:1"><div style="font-size:17px;font-weight:700">Credit card via PayPal</div><div style="font-size:13px;color:var(--text2)">Opens PayPal</div></div></div>
       <p style="font-size:13px;line-height:18px;color:var(--text2)">PayPal charges Hashevaynu 2.2% + $0.30 per donation, and it can take a few days to reach us.</p>
       <a href="${DONATE.paypal}" target="_blank" rel="noopener" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Donate with PayPal</a>
-      <a href="${DONATE.paypalRecurring}" target="_blank" rel="noopener" class="link" style="font-size:14px">How to set up recurring PayPal donations</a>
     </div>
 
     <h2 class="label" style="margin:22px 4px 8px">Sponsorships</h2>
