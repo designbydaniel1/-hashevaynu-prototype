@@ -552,7 +552,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   screens.donate = () => `<div class="screen grouped"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="donate" style="padding-top:calc(var(--top) - 4px)"><div class="pad">
     ${backBtn('More')}
     <h1 class="title" style="margin:4px 0 6px">Donate</h1>
-    <p style="font-size:15px;line-height:21px;color:var(--text2)">Your donation makes you a partner in the important work we do. Hashevaynu is a 501(c)(3) non-profit, and all contributions are 100% tax-deductible (Tax ID 11-3295965).</p>
+    <p style="font-size:15px;line-height:21px;color:var(--text2)">Your donation makes you a partner in the important work we do.</p>
 
     <div class="group" style="margin-top:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
       <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:#6D28D9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">Z</div>
@@ -583,6 +583,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     <div class="group" style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
       <div><b>Queens</b><br><span style="color:var(--text2)">144-49 72nd Drive, Flushing, NY 11367</span></div>
       <div><b>Monsey (Business Office)</b><br><span style="color:var(--text2)">44 Olympia Lane, Monsey, NY 10952</span></div></div>
+    <p style="margin:20px 4px 0;font-size:12px;line-height:17px;color:var(--text2);text-align:center">Hashevaynu is a 501(c)(3) non-profit, and all contributions are 100% tax-deductible (Tax ID 11-3295965).</p>
   </div></div></div>`;
   screens.more = () => `<div class="screen grouped"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="more"><div class="pad">
     <h1 class="title" style="margin-bottom:14px">More</h1>
