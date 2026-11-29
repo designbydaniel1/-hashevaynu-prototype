@@ -122,7 +122,7 @@
     theme: 'system', query: '', scope: 'all', dismissed: [],
     mas: today.mas === 'Bechoros' ? 'current' : 'bechoros', sel: null, overrides: {}, siyum: false,
     notif: { freq: '3', days: [0, 2, 4], time: 2, news: true, events: true, daf: true, sponsor: false }
-  }, saved0, { stack: [], playerOpen: false, playing: false, sel: null, siyum: false, query: '' });
+  }, saved0, { annOpen: null, stack: [], playerOpen: false, playing: false, sel: null, siyum: false, query: '' });
   const persist = () => {
     const keep = ['alerts', 'saved', 'positions', 'finished', 'rate', 'smart', 'follow', 'remind', 'autodl', 'theme', 'notif', 'overrides', 'current', 'dl', 'dismissed'];
     try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(keep.map((k) => [k, S[k]])))); } catch (e) { /* storage unavailable */ }
@@ -243,7 +243,19 @@
       </div>
       ${dismissible ? `<button data-act="dismissAnn" data-arg="${esc(a.id)}" aria-label="Hide announcement" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--text2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>` : ''}`;
     const style = 'position:relative;display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--surface);box-shadow:0 1px 3px rgba(60,50,30,.08),0 0 0 1px var(--border);text-align:left;color:var(--text)';
-    return a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" style="${style}">${inner}</a>` : `<div style="${style}">${inner}</div>`;
+    return `<div role="button" tabindex="0" data-act="openAnn" data-arg="${esc(a.id)}" aria-label="${esc(a.title)}, open announcement" style="${style};cursor:pointer">${inner}</div>`;
+  };
+  /** Full announcement: the whole flyer, its text, and a button when the page has a link. */
+  const annView = () => {
+    const a = ANN.find((x) => x.id === S.annOpen); if (!a) return '';
+    return `<div class="ann-view${enter('ann', a.id)}" role="dialog" aria-modal="true" aria-label="${esc(a.title)}">
+      <button class="icon-btn ann-close" data-act="closeAnn" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      <div class="ann-scroll">
+        ${a.image ? `<img src="${esc(a.image)}?format=1000w" alt="${esc(a.title)}" style="width:100%;border-radius:18px;display:block;background:var(--fill)">` : ''}
+        <h2 style="font-size:24px;line-height:29px;font-weight:800;letter-spacing:-.01em;margin-top:18px">${esc(a.title)}</h2>
+        ${a.body ? `<p style="font-size:16px;line-height:23px;color:var(--text2);white-space:pre-line;margin-top:6px">${esc(a.body)}</p>` : ''}
+        ${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener" class="pill" style="margin-top:18px;height:50px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;justify-content:center">Learn more</a>` : ''}
+      </div></div>`;
   };
 
   // ---------- Screens ----------
@@ -702,7 +714,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     const [name, arg] = route();
     const hasTabs = name !== 'search';
     app.innerHTML = screens[name](arg) + (hasTabs && !((name === 'masechta' || (name === 'daf' && S.dafTab === 'map')) && S.sel) ? mini() : '') + (hasTabs ? tabbar() : '')
-      + (S.playerOpen ? player() : '') + (toastMsg ? `<div class="toast${enter('toast', toastMsg)}" role="status">${esc(toastMsg)}</div>` : '');
+      + (S.annOpen ? annView() : '') + (S.playerOpen ? player() : '') + (toastMsg ? `<div class="toast${enter('toast', toastMsg)}" role="status">${esc(toastMsg)}</div>` : '');
     if (!S.playerOpen) shown.sheet = false;
     if (!S.sel) shown.sel = null;
     if (!toastMsg) shown.toast = '';
@@ -813,6 +825,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   // ---------- Actions ----------
   const go = (where) => { S.stack.push(where); if (where.startsWith('masechta')) S.masShown = null; render(); };
   const A = {
+    openAnn: (id) => { S.annOpen = id; render(); },
+    closeAnn: () => { S.annOpen = null; render(); },
     dismissAnn: (id) => { S.dismissed = [...S.dismissed.filter((x) => ANN.some((a) => a.id === x)), id]; persist(); render(); },
     tab: (k) => { if (k === 'daf' && S.tab === 'daf' && !S.stack.length) S.dafTab = 'today'; S.tab = k; S.stack = []; S.sel = null; render(); const el = app.querySelector('.scroll'); if (el) el.scrollTop = 0; },
     go: (w) => { S.plShow = 60; S.plOldest = false; go(w); },

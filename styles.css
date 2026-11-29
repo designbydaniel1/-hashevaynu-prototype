@@ -188,3 +188,9 @@ input[type=range].scrub::-moz-range-thumb { width: 16px; height: 16px; border: 0
 /* Bottom-sheet grab handle on the player */
 .grabber { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 3px; background: var(--track); }
 img.art { display: block; }
+
+/* Announcement, opened from its tile */
+.ann-view { position: absolute; inset: 0; z-index: 25; background: var(--bg); }
+.ann-view.anim { animation: sheet 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ann-scroll { position: absolute; inset: 0; overflow-y: auto; padding: calc(var(--top) + 48px) 20px calc(var(--bottom) + 32px); }
+.ann-close { position: absolute; top: calc(var(--top) - 4px); right: 14px; z-index: 2; background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--glass-edge); }
