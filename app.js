@@ -665,7 +665,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   const noRealKeyboard = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   screens.search = () => `<div class="screen search-screen${noRealKeyboard() ? ' with-kb' : ''}">
     <div class="scope-bar"><div role="tablist" aria-label="Search in" class="scope-capsule glass">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button role="tab" aria-selected="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div></div>
-    <div class="scroll" id="results-wrap" style="bottom:0;padding-top:calc(var(--top) + 124px);padding-bottom:calc(var(--search-bottom) + 12px)">
+    <div class="scroll" id="results-wrap" style="bottom:0;padding-top:calc(var(--top) + 64px);padding-bottom:calc(var(--search-bottom) + 12px)">
       <div id="results">${searchResults()}</div></div>
     <div class="search-dock">
       <label class="search-field glass">${I.search}

@@ -212,14 +212,15 @@ img.art { display: block; }
 
 /* iOS 26 search: field docked at the bottom, above the keyboard. */
 #app { --kb: 0px; }
-/* Search field at the top of the screen; results scroll between it and the keyboard. */
-.search-screen { --kbh: 0px; --search-bottom: calc(var(--kbh) + var(--kb) + var(--bottom)); }
+/* Search field and close button sit just above the keyboard, like native iOS. */
+.search-screen { --kbh: 0px; --search-bottom: calc(var(--kbh) + var(--kb) + 74px + var(--bottom)); }
 .search-screen.with-kb { --kbh: 252px; }
-.search-dock { position: absolute; left: 14px; right: 14px; top: calc(var(--top) - 6px); display: flex; align-items: center; gap: 10px; z-index: 12; }
+.search-dock { position: absolute; left: 14px; right: 14px; bottom: calc(var(--kbh) + var(--kb) + 10px + var(--bottom)); display: flex; align-items: center; gap: 10px; z-index: 12; transition: bottom 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+.search-screen.with-kb .search-dock { bottom: calc(var(--kbh) + 10px); }
 .search-dock .search-field { min-width: 0; height: 52px; border-radius: 26px; padding: 0 10px 0 16px; background: var(--glass); }
 .search-close { width: 52px; height: 52px; flex: none; border-radius: 26px; display: flex; align-items: center; justify-content: center; color: var(--text); }
 .kb { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 248px; padding: 10px 4px 28px; box-sizing: border-box; border-radius: 30px; background: rgba(214, 216, 222, 0.72); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.6); display: flex; flex-direction: column; gap: 11px; z-index: 11; }
-.scope-bar { position: absolute; left: 0; right: 0; top: 0; padding: calc(var(--top) + 58px) 16px 8px; z-index: 3; background: linear-gradient(var(--bg) 82%, transparent); }
+.scope-bar { position: absolute; left: 0; right: 0; top: 0; padding: calc(var(--top) - 4px) 16px 8px; z-index: 3; background: linear-gradient(var(--bg) 70%, transparent); }
 .scope-capsule { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 26px; }
 .scope-capsule button { height: 40px; border-radius: 20px; font-size: 16px; font-weight: 500; color: var(--text); }
 .scope-capsule button[aria-selected="true"] { background: var(--fill); font-weight: 600; }
