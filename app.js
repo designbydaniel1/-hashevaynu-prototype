@@ -525,13 +525,14 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   };
 
   const MORE = () => [
-    ['Settings', [
-      ['New shiur alerts', S.alerts ? 'On · once a day, when new shiurim are up' : 'Off', 'N', '#DC2626', 'switch', 'alerts'],
-      ['Appearance', { system: 'Match phone (light or dark)', light: 'Light', dark: 'Dark' }[S.theme], 'A', '#334155', 'theme', '']]],
-    ['Announcements', [
-      ['Announcements & Schedule', 'Join the Hashevaynu WhatsApp group', 'A', '#15803D', 'url', 'https://chat.whatsapp.com/L8jzrAuS89X3wQ9pT5zcR9'],
-      ['Daf Yomi WhatsApp', '', 'DY', '#15803D', 'url', 'https://chat.whatsapp.com/GQ7aFSgUHTTI7say5d1Tyc'],
-      ['Mishnah Berurah Yomi WhatsApp', '', 'MB', '#15803D', 'url', 'https://chat.whatsapp.com/KDwNUA3REVJI8Jo5Nk3KkG']]],
+    // Settings (new shiur alerts, appearance) are hidden for now; back on Day 2.
+    // ['Settings', [
+    //   ['New shiur alerts', S.alerts ? 'On · once a day, when new shiurim are up' : 'Off', 'N', '#DC2626', 'switch', 'alerts'],
+    //   ['Appearance', { system: 'Match phone (light or dark)', light: 'Light', dark: 'Dark' }[S.theme], 'A', '#334155', 'theme', '']]],
+    ['WhatsApp groups', [
+      ['Announcements & Schedule', 'Hashevaynu news and times', 'A', '#15803D', 'url', 'https://chat.whatsapp.com/L8jzrAuS89X3wQ9pT5zcR9'],
+      ['Daf Yomi', '', 'DY', '#15803D', 'url', 'https://chat.whatsapp.com/GQ7aFSgUHTTI7say5d1Tyc'],
+      ['Mishnah Berurah Yomi', '', 'MB', '#15803D', 'url', 'https://chat.whatsapp.com/KDwNUA3REVJI8Jo5Nk3KkG']]],
     ['Contact', [
       ['Call', '646-591-7025', 'C', 'var(--accent)', 'url', 'tel:6465917025'],
       ['Email', 'hashevaynu4u@gmail.com', '@', 'var(--accent)', 'url', 'mailto:hashevaynu4u@gmail.com'],
