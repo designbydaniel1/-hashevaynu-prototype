@@ -601,7 +601,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       return act === 'url' ? `<a class="group-row" href="${esc(arg)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="group-row" data-act="${act}" data-arg="${esc(arg)}">${inner}</button>`; }).join('')}</div>`).join('')}
     <a href="mailto:designbydaniel@gmail.com?subject=Hashevaynu%20iOS%20app" class="feedback-card">
       <span class="feedback-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
-      <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">Send us feedback</span><span class="row-meta">Ideas, bugs or requests. We read every one.</span></span>${I.chev}
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">Send us feedback</span><span class="row-meta">Ideas, bugs or requests</span></span>${I.chev}
     </a>
     <div class="app-foot">
       <span>Hashevaynu for iPhone · Version 1.0</span>
