@@ -209,6 +209,16 @@ img.art { display: block; }
 #app.sheet-out .sheet-backdrop { transition: opacity 240ms; opacity: 0; }
 @keyframes push-back { from { transform: none; filter: none; border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { #app.sheet-in > * { animation: none !important; } }
+/* Search, iOS style: rounded field with a clear button, Cancel, and a segmented scope bar. */
+.search-field { flex: 1; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 10px; border-radius: 10px; background: var(--fill); color: var(--text2); }
+.search-field input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--text); outline: none; -webkit-appearance: none; appearance: none; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-clear { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: var(--chevron); }
+.search-clear[hidden] { display: none; }
+.segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 9px; background: var(--fill); }
+.segmented button { height: 30px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text); }
+.segmented button[aria-selected="true"] { background: var(--surface); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+
 /* Let a finger drag the sheet down; allow scrolling only when it doesn't fit. */
 .sheet { touch-action: none; user-select: none; }
 .sheet.scrolls { touch-action: pan-y; }

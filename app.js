@@ -643,21 +643,20 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
   };
 
   screens.search = () => `<div class="screen"><div style="position:absolute;left:0;right:0;top:0;padding:var(--top) 16px 10px;background:var(--bg);z-index:2;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;align-items:center;gap:10px"><label style="flex:1;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:12px;background:var(--fill);color:var(--text2)">${I.search}
-        <input id="q" type="search" value="${esc(S.query)}" placeholder="Shiurim, dafim, playlists" aria-label="Search shiurim, dafim and playlists" autocomplete="off" style="flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);outline:none"></label>
-        <button class="link" style="font-size:16px;font-weight:500" data-act="back">Cancel</button></div>
-      <div class="hscroll" style="padding:0;gap:8px">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button class="chip" aria-pressed="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div>
+      <div style="display:flex;align-items:center;gap:10px"><label class="search-field">${I.search}
+        <input id="q" type="search" enterkeyhint="search" value="${esc(S.query)}" placeholder="Search" aria-label="Search shiurim, dafim and playlists" autocomplete="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="search-clear" data-act="clearSearch" aria-label="Clear text"${S.query ? '' : ' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fill)" stroke-width="2.2" stroke-linecap="round"/></svg></button></label>
+        <button class="link" style="font-size:17px;font-weight:400;padding:6px 0" data-act="back">Cancel</button></div>
+      <div role="tablist" aria-label="Search in" class="segmented">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button role="tab" aria-selected="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div>
     </div>
-    <div class="scroll" id="results" style="padding-top:calc(var(--top) + 112px);bottom:0">${searchResults()}</div></div>`;
+    <div class="scroll" id="results" style="padding-top:calc(var(--top) + 100px);bottom:0">${searchResults()}</div></div>`;
 
   const searchResults = () => {
     const q = S.query.trim().toLowerCase();
     if (!q) {
-      return `<p class="label" style="margin:8px 16px 10px">Recent searches</p><div class="pad" style="display:flex;flex-wrap:wrap;gap:8px">
-        ${[today.mas, 'Basar B’Chalav', 'moonLight', 'Chanukah'].map((r) => `<button class="chip" style="background:none;border:1px solid var(--border);font-weight:500" data-act="searchFor" data-arg="${esc(r)}">${esc(r)}</button>`).join('')}</div>
-        <p class="label" style="margin:26px 16px 4px">Jump to</p>
-        ${[['Today’s Daf', 'DY', 'var(--accent)', 'tab', 'daf'], ['Mishnah Berurah Yomi', 'MB', '#1F5F8B', 'go', 'playlist:mb'], ['Saved shiurim', 'SV', '#C2410C', 'tab', 'saved']].map(([l, b, c, a, g]) =>
-          `<button data-act="${a}" data-arg="${g}" style="width:100%;display:flex;align-items:center;gap:12px;height:58px;padding:0 16px;border-bottom:1px solid var(--sep);text-align:left"><div class="tile" style="width:36px;height:36px;border-radius:10px;background:${c};font-size:12px">${b}</div><span style="flex:1;font-size:16px;font-weight:600">${l}</span>${I.chev}</button>`).join('')}`;
+      // Like iOS: a "Recent" list of past searches until you type.
+      return `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 16px 4px"><h2 style="font-size:20px;font-weight:700">Recent</h2></div>
+        ${[today.mas, 'Basar B’Chalav', 'moonLight', 'Chanukah'].map((r) => `<button data-act="searchFor" data-arg="${esc(r)}" style="width:100%;display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;text-align:left;border-bottom:1px solid var(--sep);color:var(--text)"><span style="color:var(--text2)">${I.search}</span><span style="flex:1;font-size:16px">${esc(r)}</span></button>`).join('')}`;
     }
     const has = (...xs) => xs.some((x) => String(x).toLowerCase().includes(q));
     const want = (k) => S.scope === 'all' || S.scope === k;
@@ -731,7 +730,12 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     if (!toastMsg) shown.toast = '';
     app.querySelectorAll('.scroll[data-key]').forEach((el) => { if (scrolls[el.dataset.key]) el.scrollTop = scrolls[el.dataset.key]; });
     const q = document.getElementById('q');
-    if (q) { q.addEventListener('input', () => { S.query = q.value; document.getElementById('results').innerHTML = searchResults(); }); if (!q.value) q.focus({ preventScroll: true }); }
+    // Opening search focuses the field right away, inside the tap, so the iPhone keyboard comes up.
+    if (q) {
+      q.addEventListener('input', () => { S.query = q.value; document.getElementById('results').innerHTML = searchResults(); const c = app.querySelector('.search-clear'); if (c) c.hidden = !q.value; });
+      q.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') q.blur(); });
+      q.focus({ preventScroll: true });
+    }
     const sc = document.getElementById('scrub');
     if (sc) sc.addEventListener('input', () => { audio.currentTime = +sc.value; tick(); });
   }
@@ -891,6 +895,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     theme: () => { S.theme = { system: 'light', light: 'dark', dark: 'system' }[S.theme]; applyTheme(); persist(); render(); },
     searchFor: (q) => { S.query = q; if (route()[0] === 'search') { render(); } else go('search'); },
     scope: (k) => { S.scope = k; render(); },
+    clearSearch: () => { S.query = ''; render(); },
     dafTab: (k) => { S.dafTab = k; S.mapOpen = false; S.sel = null; render(); const el = app.querySelector('.scroll'); if (el) el.scrollTop = 0; },
     openMap: (k) => { S.mapOpen = true; S.mas = k; S.masShown = k; S.sel = null; render(); const el = app.querySelector('.scroll'); if (el) el.scrollTop = 0; },
     mapList: () => { S.mapOpen = false; S.sel = null; render(); },
