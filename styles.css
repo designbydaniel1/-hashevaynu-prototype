@@ -209,3 +209,6 @@ img.art { display: block; }
 #app.sheet-out .sheet-backdrop { transition: opacity 240ms; opacity: 0; }
 @keyframes push-back { from { transform: none; filter: none; border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { #app.sheet-in > * { animation: none !important; } }
+/* Let a finger drag the sheet down; allow scrolling only when it doesn't fit. */
+.sheet { touch-action: none; user-select: none; }
+.sheet.scrolls { touch-action: pan-y; }

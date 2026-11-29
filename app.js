@@ -724,6 +724,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       + (S.annOpen ? annView() : '') + (S.playerOpen ? player() : '') + (toastMsg ? `<div class="toast${enter('toast', toastMsg)}" role="status">${esc(toastMsg)}</div>` : '');
     // Behind the player the screen shrinks back like a card, as in Apple Podcasts.
     app.classList.toggle('sheet-up', !!S.playerOpen);
+    const shEl = document.getElementById('sheet'); if (shEl) shEl.classList.toggle('scrolls', shEl.scrollHeight > shEl.clientHeight + 1);
     if (sheetFrom) { app.classList.add('sheet-in'); growArt(sheetFrom); sheetFrom = null; setTimeout(() => app.classList.remove('sheet-in'), 450); }
     if (!S.playerOpen) shown.sheet = false;
     if (!S.sel) shown.sel = null;
@@ -744,32 +745,42 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
   };
   // Drag the player down to minimize it, like an iOS bottom sheet.
+  // Works with a finger or a mouse; the screen behind and the dimming follow the drag.
   let drag = null;
-  app.addEventListener('touchstart', (ev) => {
+  const behind = () => app.querySelectorAll(':scope > .screen, :scope > .tabbar, :scope > .mini');
+  app.addEventListener('pointerdown', (ev) => {
     const sh = ev.target.closest('#sheet');
-    if (!sh || ev.target.closest('input[type=range]') || sh.scrollTop > 0) return;
-    drag = { sh, y: ev.touches[0].clientY, t: Date.now(), dy: 0 };
-  }, { passive: true });
-  app.addEventListener('touchmove', (ev) => {
-    if (!drag) return;
-    drag.dy = Math.max(0, ev.touches[0].clientY - drag.y);
+    if (!sh || ev.target.closest('input[type=range], button, a') || sh.scrollTop > 0) return;
+    drag = { sh, y: ev.clientY, t: Date.now(), dy: 0, id: ev.pointerId, moved: false };
+  });
+  app.addEventListener('pointermove', (ev) => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    drag.dy = Math.max(0, ev.clientY - drag.y);
+    if (drag.dy > 4 && !drag.moved) { drag.moved = true; try { drag.sh.setPointerCapture(drag.id); } catch (e) { /* not supported */ } }
+    const k = Math.min(1, drag.dy / drag.sh.offsetHeight);
     drag.sh.style.transition = 'none';
     drag.sh.style.transform = `translateY(${drag.dy}px)`;
-    drag.sh.style.borderRadius = drag.dy ? '28px 28px 0 0' : '';
-  }, { passive: true });
-  app.addEventListener('touchend', () => {
+    const bd = app.querySelector('.sheet-backdrop'); if (bd) bd.style.opacity = String(1 - k);
+    behind().forEach((el) => { el.style.transition = 'none'; el.style.transform = `translateY(calc((var(--top) - 14px) * ${1 - k})) scale(${0.93 + 0.07 * k})`; el.style.filter = `brightness(${0.82 + 0.18 * k})`; });
+  });
+  const endDrag = () => {
     if (!drag) return;
     const { sh, dy, t } = drag; drag = null;
     const fast = dy / Math.max(1, Date.now() - t) > 0.6;
+    const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
     if (dy > 140 || (fast && dy > 40)) {
-      sh.style.transition = 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+      sh.style.transition = `transform 240ms ${ease}`;
       sh.style.transform = 'translateY(100%)';
+      behind().forEach((el) => { el.style.transition = `transform 240ms ${ease}, filter 240ms`; el.style.transform = 'none'; el.style.filter = 'none'; });
       setTimeout(() => { S.playerOpen = false; render(); }, 230);
     } else {
-      sh.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)';
-      sh.style.transform = ''; sh.style.borderRadius = '';
+      sh.style.transition = `transform 280ms ${ease}`; sh.style.transform = '';
+      const bd = app.querySelector('.sheet-backdrop'); if (bd) bd.style.opacity = '';
+      behind().forEach((el) => { el.style.transition = `transform 280ms ${ease}, filter 280ms`; el.style.transform = ''; el.style.filter = ''; });
     }
-  });
+  };
+  app.addEventListener('pointerup', endDrag);
+  app.addEventListener('pointercancel', endDrag);
 
   // Pull down at the top of a tab to check for new shiurim and playlists.
   let pull = null;
