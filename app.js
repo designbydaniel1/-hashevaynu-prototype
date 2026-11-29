@@ -191,9 +191,12 @@
   ];
 
   // ---------- Shared pieces ----------
+  // iOS 26 tab bar: the tabs in one glass capsule, and Search as its own round glass button at the end.
   const tabbar = () => `<nav class="tabbar" aria-label="Tabs">${TABS.map(([k, label, icon]) =>
-    `<button class="tab" data-act="tab" data-arg="${k}" aria-label="${label}" ${S.tab === k ? 'aria-current="page"' : ''}>${icon}<span class="tab-label">${label}</span></button>`).join('')}</nav>`;
-  const searchBtn = (onAccent) => `<button class="icon-btn search-btn" data-act="go" data-arg="search" aria-label="Search" ${onAccent ? 'style="background:rgba(255,255,255,0.18);color:#fff"' : ''}>${I.search}</button>`;
+    `<button class="tab" data-act="tab" data-arg="${k}" aria-label="${label}" ${S.tab === k ? 'aria-current="page"' : ''}>${icon}<span class="tab-label">${label}</span></button>`).join('')}</nav>
+    <button class="search-tab" data-act="go" data-arg="search" aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>`;
+  // Search lives in the tab bar now, so screens no longer have their own search button.
+  const searchBtn = () => '';
   const backBtn = (label) => `<button class="back" data-act="back">${I.back}${esc(label)}</button>`;
 
   const epRow = (e) => {
@@ -642,14 +645,28 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     </div>${searchBtn()}</div></div>`;
   };
 
-  screens.search = () => `<div class="screen"><div style="position:absolute;left:0;right:0;top:0;padding:var(--top) 16px 10px;background:var(--bg);z-index:2;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;align-items:center;gap:10px"><label class="search-field">${I.search}
-        <input id="q" type="search" enterkeyhint="search" value="${esc(S.query)}" placeholder="Search" aria-label="Search shiurim, dafim and playlists" autocomplete="off" autocorrect="off" spellcheck="false">
+  // iOS 26 search: large "Search" title and scope at the top, the search field at the bottom
+  // in a glass capsule that sits just above the keyboard, with a round close button beside it.
+  // On a computer there is no keyboard, so the preview draws one to show the real layout.
+  const fakeKeyboard = () => {
+    const row = (keys, pad = 0) => `<div class="kb-row" style="padding:0 ${pad}px">${keys.split('').map((k) => `<span class="kb-key">${k}</span>`).join('')}</div>`;
+    return `<div class="kb" aria-hidden="true">${row('qwertyuiop')}${row('asdfghjkl', 18)}
+      <div class="kb-row"><span class="kb-key kb-mod">⇧</span>${'zxcvbnm'.split('').map((k) => `<span class="kb-key">${k}</span>`).join('')}<span class="kb-key kb-mod">⌫</span></div>
+      <div class="kb-row"><span class="kb-key kb-mod" style="flex:1.3">123</span><span class="kb-key" style="flex:5">space</span><span class="kb-key kb-go" style="flex:1.8">search</span></div></div>`;
+  };
+  const noRealKeyboard = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  screens.search = () => `<div class="screen search-screen${noRealKeyboard() ? ' with-kb' : ''}">
+    <div class="scroll" id="results-wrap" style="bottom:var(--search-bottom)">
+      <div class="pad"><h1 class="title" style="margin-bottom:12px">Search</h1>
+        <div role="tablist" aria-label="Search in" class="segmented">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button role="tab" aria-selected="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div></div>
+      <div id="results" style="margin-top:12px">${searchResults()}</div></div>
+    <div class="search-dock">
+      <label class="search-field glass">${I.search}
+        <input id="q" type="search" enterkeyhint="search" value="${esc(S.query)}" placeholder="Shiurim, dafim, playlists" aria-label="Search shiurim, dafim and playlists" autocomplete="off" autocorrect="off" spellcheck="false">
         <button type="button" class="search-clear" data-act="clearSearch" aria-label="Clear text"${S.query ? '' : ' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--fill)" stroke-width="2.2" stroke-linecap="round"/></svg></button></label>
-        <button class="link" style="font-size:17px;font-weight:400;padding:6px 0" data-act="back">Cancel</button></div>
-      <div role="tablist" aria-label="Search in" class="segmented">${[['all', 'All'], ['shiurim', 'Shiurim'], ['playlists', 'Playlists']].map(([k, l]) => `<button role="tab" aria-selected="${S.scope === k}" data-act="scope" data-arg="${k}">${l}</button>`).join('')}</div>
+      <button class="search-close glass" data-act="back" aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="scroll" id="results" style="padding-top:calc(var(--top) + 100px);bottom:0">${searchResults()}</div></div>`;
+    ${noRealKeyboard() ? fakeKeyboard() : ''}</div>`;
 
   const searchResults = () => {
     const q = S.query.trim().toLowerCase();
@@ -735,6 +752,11 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       q.addEventListener('input', () => { S.query = q.value; document.getElementById('results').innerHTML = searchResults(); const c = app.querySelector('.search-clear'); if (c) c.hidden = !q.value; });
       q.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') q.blur(); });
       q.focus({ preventScroll: true });
+      // On a phone, keep the search field just above the real keyboard as it opens and closes.
+      const vv = window.visualViewport;
+      const lift = () => { const kb = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0; app.style.setProperty('--kb', kb + 'px'); };
+      if (vv && !vv.__hsLift) { vv.__hsLift = true; vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); }
+      lift();
     }
     const sc = document.getElementById('scrub');
     if (sc) sc.addEventListener('input', () => { audio.currentTime = +sc.value; tick(); });
