@@ -61,7 +61,7 @@
   const SPEAKERS = [
     { id: 'avi', name: 'Rabbi Avi Zakutinsky', initials: 'AZ', topics: 'Daf Yomi, Halacha, Semicha', photo: 'https://images.squarespace-cdn.com/content/v1/5d6b53a89e0b8f0001645836/1603762635352-UFOM3MG8PY7K2ZLZURSJ/image-asset.png?format=500w',
       bio: 'Rabbi Avi Zakutinsky is the author of the Hebrew Seforim Umekareiv Biyamin (3 volumes) on halachic questions posed to those in kiruv and The Gates of Joy, an English Sefer on the laws and customs of the Jewish wedding. He currently teaches at Yeshivas Hashevaynu in Queens.',
-      links: [['Email Rabbi Avi', 'mailto:avizakutinsky@gmail.com'], ['Halacha blog', 'https://halachablog.com'], ['TorahAnytime', 'https://www.torahanytime.com'], ['YUTorah', 'https://www.yutorah.org']],
+      links: [['Email Rabbi Avi', 'mailto:avizakutinsky@gmail.com'], ['Halacha blog', 'https://halachablog.com'], ['TorahAnytime', 'https://torahanytime.com/speakers/820'], ['YUTorah', 'https://www.yutorah.org']],
       match: (t) => !/dov elias|moonlight|nesivos|chovas|rabbi zakutinsky/i.test(t),
       books: [
         { title: 'Umekareiv Biyamin', he: 'ומקרב בימין', sub: 'Sefer on Kiruv · 3 volumes · Hebrew', cover: 'https://images.squarespace-cdn.com/content/v1/5d6b53a89e0b8f0001645836/1625371110395-A59GWHERKS6YNP6XSK5C/WhatsApp+Image+2021-07-03+at+11.45.10+PM.jpeg?format=500w',
