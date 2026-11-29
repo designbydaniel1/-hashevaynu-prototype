@@ -248,6 +248,12 @@ img.art { display: block; }
 .segmented button { height: 30px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text); }
 .segmented button[aria-selected="true"] { background: var(--surface); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
 
+/* More tab footer: a feedback card, then the app version and design credit. */
+.feedback-card { margin-top: 26px; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface); color: var(--text); }
+.feedback-icon { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--glass-sel); color: var(--accent-text); display: flex; align-items: center; justify-content: center; }
+.app-foot { margin: 22px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--text2); }
+.app-foot a { color: var(--text2); text-decoration: underline; text-underline-offset: 2px; }
+
 /* Let a finger drag the sheet down; allow scrolling only when it doesn't fit. */
 .sheet { touch-action: none; user-select: none; }
 .sheet.scrolls { touch-action: pan-y; }
