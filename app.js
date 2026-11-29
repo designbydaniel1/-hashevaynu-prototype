@@ -129,6 +129,7 @@
     const keep = ['alerts', 'saved', 'positions', 'finished', 'rate', 'smart', 'follow', 'remind', 'autodl', 'theme', 'notif', 'overrides', 'current', 'dl', 'dismissed'];
     try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(keep.map((k) => [k, S[k]])))); } catch (e) { /* storage unavailable */ }
   };
+  const isDark = () => S.theme === 'dark' || (S.theme === 'system' && !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
   const applyTheme = () => {
     if (S.theme === 'system') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', S.theme);
@@ -540,6 +541,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       ['Ask Rabbi Avi', 'avizakutinsky@gmail.com', '?', 'var(--accent)', 'url', 'mailto:avizakutinsky@gmail.com'],
       ['Simcha Hall Rentals', '917-415-3536', 'S', 'var(--accent)', 'url', 'tel:9174153536'],
       ['Directions', '144-49 72nd Drive, Flushing, NY 11367', 'D', 'var(--accent)', 'directions', '']]],
+    ['Appearance', [
+      ['Dark mode', S.theme === 'system' ? 'Following your phone' : '', 'D', '#334155', 'darkSwitch', '']]],
     ['Follow', [
       ['SoundCloud', '', 'SC', '#EA580C', 'url', 'https://soundcloud.com/user-964674366-190790323'],
       ['Spotify', '', 'SP', '#15803D', 'url', 'https://open.spotify.com/show/27smcGB1c2EglhPtJs7N6X'],
@@ -597,6 +600,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       <div style="flex:1"><div style="font-size:17px;font-weight:700">Support Hashevaynu</div><div style="font-size:13px;opacity:.88">Partner with us in spreading Torah</div></div><span style="opacity:.8">${I.chev}</span></button>
     ${MORE().map(([title, rows]) => `<h2 class="label" style="margin:22px 4px 8px">${title}</h2><div class="group">${rows.map(([t, d, g, bg, act, arg]) => {
       const inner = `<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:500">${esc(t)}</div>${d ? `<div class="row-meta">${esc(d)}</div>` : ''}</div>${I.chev}`;
+      if (act === 'darkSwitch') return `<div class="group-row">${inner.replace(I.chev, '')}<button class="switch" role="switch" aria-checked="${isDark()}" aria-label="Dark mode" data-act="darkSwitch"></button></div>`;
       if (act === 'switch') return `<div class="group-row">${inner.replace(I.chev, '')}<button class="switch" role="switch" aria-checked="${!!S[arg]}" aria-label="${esc(t)}" data-act="alertSwitch"></button></div>`;
       return act === 'url' ? `<a class="group-row" href="${esc(arg)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="group-row" data-act="${act}" data-arg="${esc(arg)}">${inner}</button>`; }).join('')}</div>`).join('')}
     <a href="mailto:designbydaniel@gmail.com?subject=Hashevaynu%20iOS%20app" class="feedback-card">
@@ -929,6 +933,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     copy: async (txt) => { try { await navigator.clipboard.writeText(txt); toast('Zelle email copied'); } catch (err) { toast(txt); } },
     toast: (m) => toast(m),
     theme: () => { S.theme = { system: 'light', light: 'dark', dark: 'system' }[S.theme]; applyTheme(); persist(); render(); },
+    // Dark mode switch: starts by following the phone, then sticks to what you pick.
+    darkSwitch: () => { S.theme = isDark() ? 'light' : 'dark'; applyTheme(); persist(); render(); },
     searchFor: (q) => { S.query = q; if (route()[0] === 'search') { render(); } else go('search'); },
     scope: (k) => { S.scope = k; render(); },
     clearSearch: () => { S.query = ''; render(); },
