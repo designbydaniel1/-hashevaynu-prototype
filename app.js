@@ -564,7 +564,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
       <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">P</div>
         <div style="flex:1"><div style="font-size:17px;font-weight:700">Credit card via PayPal</div><div style="font-size:13px;color:var(--text2)">Opens PayPal</div></div></div>
-      <p style="font-size:13px;line-height:18px;color:var(--text2)">PayPal charges Hashevaynu 2.2% + $0.30 per donation, and it can take a few days to reach us.</p>
+      <p style="font-size:13px;line-height:18px;color:var(--text2)">PayPal keeps a small fee from each donation, and it can take a few days to reach us.</p>
       <a href="${DONATE.paypal}" target="_blank" rel="noopener" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Donate with PayPal</a>
     </div>
 
