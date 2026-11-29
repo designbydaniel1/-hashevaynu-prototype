@@ -536,7 +536,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     ['Contact', [
       ['Call', '646-591-7025', 'C', 'var(--accent)', 'url', 'tel:6465917025'],
       ['Email', 'hashevaynu4u@gmail.com', '@', 'var(--accent)', 'url', 'mailto:hashevaynu4u@gmail.com'],
-      ['Ask the Rabbi', '', '?', 'var(--accent)', 'url', 'https://www.hashevaynu.org/ask'],
+      ['Ask Rabbi Avi', 'avizakutinsky@gmail.com', '?', 'var(--accent)', 'url', 'mailto:avizakutinsky@gmail.com'],
       ['Simcha Hall Rentals', '917-415-3536', 'S', 'var(--accent)', 'url', 'tel:9174153536'],
       ['Directions', '144-49 72nd Drive, Flushing, NY 11367', 'D', 'var(--accent)', 'directions', '']]],
     ['Follow', [
