@@ -537,7 +537,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       ['Call', '646-591-7025', 'C', 'var(--accent)', 'url', 'tel:6465917025'],
       ['Email', 'hashevaynu4u@gmail.com', '@', 'var(--accent)', 'url', 'mailto:hashevaynu4u@gmail.com'],
       ['Ask the Rabbi', '', '?', 'var(--accent)', 'url', 'https://www.hashevaynu.org/ask'],
-      ['Simcha Hall Rentals', '917-415-3536', 'S', 'var(--accent)', 'url', 'tel:9174153536']]],
+      ['Simcha Hall Rentals', '917-415-3536', 'S', 'var(--accent)', 'url', 'tel:9174153536'],
+      ['Directions', '144-49 72nd Drive, Flushing, NY 11367', 'D', 'var(--accent)', 'directions', '']]],
     ['Follow', [
       ['YouTube', '', 'YT', '#B91C1C', 'url', 'https://www.youtube.com/@Hashevaynu'],
       ['Instagram', '', 'IG', '#BE185D', 'url', 'https://www.instagram.com/hashevaynu4u'],
@@ -851,6 +852,12 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     flag: (k) => { S[k] = !S[k]; persist(); render(); },
     share: async (id) => { const e = byId[id]; try { if (navigator.share) await navigator.share({ title: e.title, text: e.title + ' · Hashevaynu', url: e.link }); else { await navigator.clipboard.writeText(e.link); toast('SoundCloud link copied'); } } catch (err) { /* share cancelled */ } },
     shareText: async (txt) => { try { if (navigator.share) await navigator.share({ text: txt, url: 'https://www.hashevaynu.org' }); else { await navigator.clipboard.writeText(txt); toast('Copied'); } } catch (err) { /* cancelled */ } },
+    // Apple Maps on iPhone and Mac, Google Maps everywhere else. The app offers both.
+    directions: () => {
+      const q = encodeURIComponent('Hashevaynu, 144-49 72nd Drive, Flushing, NY 11367');
+      const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+      window.open(apple ? `https://maps.apple.com/?daddr=${q}` : `https://www.google.com/maps/dir/?api=1&destination=${q}`, '_blank', 'noopener');
+    },
     copyAddr: async (txt) => { try { await navigator.clipboard.writeText(txt); toast('Address copied'); } catch (err) { toast(txt); } },
     copy: async (txt) => { try { await navigator.clipboard.writeText(txt); toast('Zelle email copied'); } catch (err) { toast(txt); } },
     toast: (m) => toast(m),
