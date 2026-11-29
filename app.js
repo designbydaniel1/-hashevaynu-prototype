@@ -679,23 +679,24 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     const e = byId[S.current]; if (!e) return '';
     const s = ser(e), t = audio.currentTime || pos(e), d = audio.duration || e.dur, saved = isSaved(e);
     const dl = S.dl[e.id] || 0;
-    return `<div class="sheet${enter('sheet', true)}" id="sheet" role="dialog" aria-label="Now playing"><span class="grabber" aria-hidden="true"></span>
+    return `<div class="sheet-backdrop${S.sheetFresh ? ' anim' : ''}" data-act="closePlayer" aria-hidden="true"></div><div class="sheet${enter('sheet', true)}" id="sheet" role="dialog" aria-label="Now playing"><span class="grabber" aria-hidden="true"></span>
       <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
-        <button class="icon-btn" style="background:none;margin-left:-10px" data-act="closePlayer" aria-label="Close player">${I.down}</button>
-        <span class="label">${esc(s.name)}</span><span style="width:44px"></span></div>
-      ${e.cover ? `<img class="art ${S.playing ? '' : 'paused'}" src="${esc(e.cover)}" alt="Artwork for ${esc(e.title)}" style="margin-top:12px;padding:0;object-fit:cover;background:var(--fill)">`
-        : `<div class="art ${S.playing ? '' : 'paused'}" style="margin-top:12px;background:${e.tint || s.tint}">
+        <span style="width:44px"></span>
+        <span class="label">${esc(s.name)}</span>
+        <button class="icon-btn" style="background:var(--fill);width:36px;height:36px;margin-right:-4px" data-act="closePlayer" aria-label="Close player">${I.down}</button></div>
+      ${e.cover ? `<img class="art ${S.playing ? '' : 'paused'}" src="${esc(e.cover)}" alt="Artwork for ${esc(e.title)}" style="margin-top:auto;padding:0;object-fit:cover;background:var(--fill)">`
+        : `<div class="art ${S.playing ? '' : 'paused'}" style="margin-top:auto;background:${e.tint || s.tint}">
         <b style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">Hashevaynu · ${esc(s.short)}</b>
         <div><div style="font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.02em">${esc(e.title.replace(' (Daf Yomi)', '').replace(/^(Mishnah Berurah Yomi|Semicha Shiurim): /, ''))}</div><div style="font-size:15px;opacity:.85;margin-top:6px">${esc(e.speaker)}</div></div></div>`}
-      <div style="margin-top:24px;width:100%;text-align:center"><h1 style="font-size:20px;line-height:26px;font-weight:700">${esc(e.title)}</h1><p class="muted" style="font-size:15px;margin-top:4px">${esc(e.speaker)} · ${fmtDate(e.date)}</p></div>
-      <div style="margin-top:18px;width:100%">
+      <div style="margin-top:auto;width:100%;text-align:center"><h1 style="font-size:20px;line-height:26px;font-weight:700">${esc(e.title)}</h1><p class="muted" style="font-size:15px;margin-top:4px">${esc(e.speaker)} · ${fmtDate(e.date)}</p></div>
+      <div style="margin-top:auto;width:100%">
         <input id="scrub" class="scrub" type="range" min="0" max="${Math.round(d)}" value="${Math.round(t)}" style="--p:${d ? t / d * 100 : 0}%" aria-label="Playback position">
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);font-variant-numeric:tabular-nums;margin-top:4px"><span id="t-cur">${clock(t)}</span><span id="t-left">−${clock(d - t)}</span></div></div>
-      <div style="margin-top:12px;display:flex;align-items:center;gap:40px">
+      <div style="margin-top:auto;display:flex;align-items:center;gap:40px">
         <button class="icon-btn" style="width:52px;height:52px;background:none;color:var(--text)" data-act="skip" data-arg="-15" aria-label="Back 15 seconds">${I.skip(-1, 15, 34)}</button>
         <button class="icon-btn" style="width:80px;height:80px;border-radius:40px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.2)" data-act="toggle" aria-label="${S.playing ? 'Pause' : 'Play'}">${S.playing ? I.pause(32) : I.play(32)}</button>
         <button class="icon-btn" style="width:52px;height:52px;background:none;color:var(--text)" data-act="skip" data-arg="30" aria-label="Forward 30 seconds">${I.skip(1, 30, 34)}</button></div>
-      <div style="margin-top:auto;padding-top:22px;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+      <div style="margin-top:auto;margin-bottom:auto;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
         <button class="icon-row-btn" data-act="share" data-arg="${e.id}" aria-label="Share">${I.share.replace(/20/g, '24')}</button>
         <button class="icon-row-btn" style="color:${dl === 2 ? 'var(--accent-text)' : 'var(--text)'}" data-act="download" aria-label="${['Download', 'Downloading', 'Downloaded, tap to remove'][dl]}">${dl === 1 ? '<span class="mini-spin" aria-hidden="true"></span>' : dl === 2 ? I.check(24) : I.dl.replace(/20/g, '24')}</button>
         <button class="icon-row-btn" style="color:${saved ? 'var(--save)' : 'var(--text)'}" data-act="save" data-arg="${e.id}" aria-label="${saved ? 'Remove from Saved' : 'Save for later'}" aria-pressed="${saved}">${I.bookmark(saved, 24)}</button>
@@ -718,6 +719,9 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     const hasTabs = name !== 'search';
     app.innerHTML = screens[name](arg) + (hasTabs && !((name === 'masechta' || (name === 'daf' && S.dafTab === 'map')) && S.sel) ? mini() : '') + (hasTabs ? tabbar() : '')
       + (S.annOpen ? annView() : '') + (S.playerOpen ? player() : '') + (toastMsg ? `<div class="toast${enter('toast', toastMsg)}" role="status">${esc(toastMsg)}</div>` : '');
+    // Behind the player the screen shrinks back like a card, as in Apple Podcasts.
+    app.classList.toggle('sheet-up', !!S.playerOpen);
+    if (sheetFrom) { app.classList.add('sheet-in'); growArt(sheetFrom); sheetFrom = null; setTimeout(() => app.classList.remove('sheet-in'), 450); }
     if (!S.playerOpen) shown.sheet = false;
     if (!S.sel) shown.sel = null;
     if (!toastMsg) shown.toast = '';
@@ -727,6 +731,15 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     const sc = document.getElementById('scrub');
     if (sc) sc.addEventListener('input', () => { audio.currentTime = +sc.value; tick(); });
   }
+  // The mini player's artwork grows into the big cover when the player opens.
+  let sheetFrom = null;
+  const growArt = (from) => {
+    const art = app.querySelector('.sheet .art'); if (!art || !art.animate) return;
+    const to = art.getBoundingClientRect(); if (!to.width) return;
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    art.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})`, borderRadius: '40px' }, { transform: 'none' }],
+      { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+  };
   // Drag the player down to minimize it, like an iOS bottom sheet.
   let drag = null;
   app.addEventListener('touchstart', (ev) => {
@@ -843,8 +856,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     play: (id) => playEpisode(id),
     toggle: () => { if (!audio.src && S.current) return playEpisode(S.current); audio.paused ? audio.play().catch(() => {}) : audio.pause(); },
     skip: (n) => skip(+n),
-    openPlayer: () => { S.playerOpen = true; render(); },
-    closePlayer: () => { const el = document.getElementById('sheet'); if (el) el.classList.add('closing'); setTimeout(() => { S.playerOpen = false; render(); }, 230); },
+    openPlayer: () => { const a = app.querySelector('.mini-open img, .mini-open .tile'); sheetFrom = a ? a.getBoundingClientRect() : null; S.playerOpen = true; render(); },
+    closePlayer: () => { const el = document.getElementById('sheet'); if (el) el.classList.add('closing'); app.classList.add('sheet-out'); setTimeout(() => { app.classList.remove('sheet-out'); S.playerOpen = false; render(); }, 230); },
     save: (id) => { const on = S.saved.includes(id); S.saved = on ? S.saved.filter((x) => x !== id) : [id, ...S.saved]; persist(); toast(on ? 'Removed from Saved' : 'Saved for later'); },
     rate: () => { const r = [1, 1.25, 1.5, 2, 0.75]; S.rate = r[(r.indexOf(S.rate) + 1) % r.length]; audio.playbackRate = S.rate; persist(); render(); },
     sleep: () => { S.sleep = (S.sleep + 1) % 4; clearTimeout(sleepTimer); if (S.sleep === 1 || S.sleep === 2) sleepTimer = setTimeout(() => { audio.pause(); S.sleep = 0; render(); }, (S.sleep === 1 ? 15 : 30) * 60000); render(); },
