@@ -566,14 +566,14 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       <a href="${DONATE.paypal}" target="_blank" rel="noopener" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Donate with PayPal</a>
     </div>
 
-    <h2 class="label" style="margin:22px 4px 8px">Sponsorships</h2>
-    <div class="group">${DONATE.sponsor.map(([t, d]) => `<a class="group-row" href="mailto:${DONATE.zelle}?subject=${encodeURIComponent(t)}"><div style="flex:1"><div style="font-size:16px;font-weight:600">${t}</div><div style="font-size:13px;color:var(--text2)">${d}</div></div>${I.chev}</a>`).join('')}
-      <a class="group-row" href="https://www.hashevaynu.org/dedications" target="_blank" rel="noopener"><div style="flex:1;font-size:16px;font-weight:600">Dedication opportunities</div>${I.chev}</a></div>
-
-    <h2 class="label" style="margin:22px 4px 8px">Questions?</h2>
-    <div class="group">
-      <a class="group-row" href="tel:6465917025"><div style="flex:1"><div style="font-size:16px;font-weight:600">Call Rabbi Zak</div><div style="font-size:13px;color:var(--text2)">646-591-7025</div></div>${I.chev}</a>
-      <a class="group-row" href="mailto:${DONATE.zelle}"><div style="flex:1"><div style="font-size:16px;font-weight:600">Email</div><div style="font-size:13px;color:var(--text2)">${DONATE.zelle}</div></div>${I.chev}</a></div>
+    <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:17px;font-weight:700">Sponsor a shiur</div>
+      <p style="font-size:14px;line-height:20px;color:var(--text2)">Dedicate a shiur l’ilui nishmas a loved one, or as a zechus for parnassah, shidduchim, or a refuah sheleimah. Reach out to donate or sponsor.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <a href="tel:6465917025" class="pill" style="height:46px;border-radius:14px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;justify-content:center">Call Rabbi Zak</a>
+        <a href="mailto:hashevaynu4u@gmail.com?subject=Sponsor%20a%20shiur" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:15px;font-weight:700;justify-content:center">Email us</a>
+      </div>
+    </div>
 
     <h2 class="label" style="margin:22px 4px 8px">Our addresses</h2>
     <div class="group" style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
