@@ -555,15 +555,13 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     <p style="font-size:15px;line-height:21px;color:var(--text2)">Your donation makes you a partner in the important work we do.</p>
 
     <div class="group" style="margin-top:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:#6D28D9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">Z</div>
-        <div style="flex:1"><div style="font-size:17px;font-weight:700">Donate with Zelle</div><div style="font-size:13px;color:var(--text2)">Free and immediate</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:17px;font-weight:700">Donate with Zelle</div><div style="font-size:13px;color:var(--text2)">Free and immediate</div></div></div>
       <p style="font-size:14px;line-height:20px;color:var(--text2)">In your bank’s app, send to <b style="color:var(--text)">${DONATE.zelle}</b>.</p>
       <button class="pill" data-act="copy" data-arg="${DONATE.zelle}" style="height:46px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;justify-content:center">Copy Zelle email</button>
     </div>
 
     <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">P</div>
-        <div style="flex:1"><div style="font-size:17px;font-weight:700">Credit card via PayPal</div><div style="font-size:13px;color:var(--text2)">Opens PayPal</div></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:17px;font-weight:700">Credit card via PayPal</div><div style="font-size:13px;color:var(--text2)">Opens PayPal</div></div></div>
       <p style="font-size:13px;line-height:18px;color:var(--text2)">PayPal keeps a small fee from each donation, and it can take a few days to reach us.</p>
       <a href="${DONATE.paypal}" target="_blank" rel="noopener" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Donate with PayPal</a>
     </div>
