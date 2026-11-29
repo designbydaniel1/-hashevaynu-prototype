@@ -598,7 +598,10 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       const inner = `<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:500">${esc(t)}</div>${d ? `<div class="row-meta">${esc(d)}</div>` : ''}</div>${I.chev}`;
       if (act === 'switch') return `<div class="group-row">${inner.replace(I.chev, '')}<button class="switch" role="switch" aria-checked="${!!S[arg]}" aria-label="${esc(t)}" data-act="alertSwitch"></button></div>`;
       return act === 'url' ? `<a class="group-row" href="${esc(arg)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="group-row" data-act="${act}" data-arg="${esc(arg)}">${inner}</button>`; }).join('')}</div>`).join('')}
-    <p class="row-meta" style="margin:10px 4px 0;line-height:18px">This is a design preview of the Hashevaynu app. Shiurim play from the Hashevaynu SoundCloud feed.</p>
+    <div style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <a href="mailto:designbydaniel@gmail.com?subject=Hashevaynu%20iOS%20app" class="pill" style="height:36px;padding:0 16px;border-radius:18px;background:var(--fill);color:var(--accent-text);font-size:14px;font-weight:600">Send us feedback</a>
+      <a href="https://designbydaniel.com" target="_blank" rel="noopener" style="font-size:12px;color:var(--text2)">App design by Daniel</a>
+    </div>
   </div>${searchBtn()}</div></div>`;
 
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos'];
