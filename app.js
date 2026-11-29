@@ -486,12 +486,12 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
         <div class="hscroll" style="align-items:flex-start">${daf.map((p) => plCard(p, 120)).join('')}</div>` : ''}
       ${sp.books.length ? `<h2 class="h2 pad" style="margin-top:28px;margin-bottom:12px">Sefarim</h2>
         <div class="pad" style="display:flex;flex-direction:column;gap:14px">${sp.books.map((b) => `<div style="border-radius:18px;background:var(--fill);padding:14px;display:flex;gap:14px">
-          <img src="${b.cover}" alt="${esc(b.title)} cover" loading="lazy" style="width:92px;height:130px;border-radius:8px;object-fit:cover;flex:none;background:var(--surface);box-shadow:0 4px 12px rgba(0,0,0,.15)">
+          <img src="${b.cover}" alt="${esc(b.title)} cover" loading="lazy" style="width:92px;height:auto;align-self:flex-start;border-radius:8px;flex:none;background:var(--surface);box-shadow:0 4px 12px rgba(0,0,0,.15)">
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
             <div style="font-size:17px;font-weight:700">${esc(b.title)}${b.he ? ` <span style="font-weight:600;color:var(--text2)" lang="he">${b.he}</span>` : ''}</div>
             <div class="row-meta">${esc(b.sub)}</div>
             <p style="font-size:13px;line-height:19px;margin-top:2px">${esc(b.about)}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${b.actions.map(([l, u], k) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;${k === 0 ? 'background:var(--accent);color:#fff' : 'background:var(--surface);color:var(--text)'}">${esc(l)}</a>`).join('')}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${b.actions.map(([l, u], k) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;background:var(--surface);color:var(--text)">${esc(l)}</a>`).join('')}</div>
           </div></div>`).join('')}</div>` : ''}
     ${searchBtn()}</div></div>`;
   };
