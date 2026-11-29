@@ -567,6 +567,11 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     </div>
 
     <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:17px;font-weight:700">Send a check</div>
+      <p style="font-size:15px;line-height:21px">Hashevaynu<br><span style="color:var(--text2)">144-49 72nd Drive<br>Flushing, NY 11367</span></p>
+      <button class="pill" data-act="copyAddr" data-arg="Hashevaynu, 144-49 72nd Drive, Flushing, NY 11367" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Copy address</button>
+    </div>
+    <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
       <div style="font-size:17px;font-weight:700">Sponsor a shiur</div>
       <p style="font-size:14px;line-height:20px;color:var(--text2)">Dedicate a shiur l’ilui nishmas a loved one, or as a zechus for parnassah, shidduchim, or a refuah sheleimah. Reach out to donate or sponsor.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -574,11 +579,6 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
         <a href="mailto:hashevaynu4u@gmail.com?subject=Sponsor%20a%20shiur" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:15px;font-weight:700;justify-content:center">Email us</a>
       </div>
     </div>
-
-    <h2 class="label" style="margin:22px 4px 8px">Our addresses</h2>
-    <div class="group" style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
-      <div><b>Queens</b><br><span style="color:var(--text2)">144-49 72nd Drive, Flushing, NY 11367</span></div>
-      <div><b>Monsey (Business Office)</b><br><span style="color:var(--text2)">44 Olympia Lane, Monsey, NY 10952</span></div></div>
     <p style="margin:20px 4px 0;font-size:12px;line-height:17px;color:var(--text2);text-align:center">Hashevaynu is a 501(c)(3) non-profit, and all contributions are 100% tax-deductible (Tax ID 11-3295965).</p>
   </div></div></div>`;
   screens.more = () => `<div class="screen grouped"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="more"><div class="pad">
@@ -840,6 +840,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     flag: (k) => { S[k] = !S[k]; persist(); render(); },
     share: async (id) => { const e = byId[id]; try { if (navigator.share) await navigator.share({ title: e.title, text: e.title + ' · Hashevaynu', url: e.link }); else { await navigator.clipboard.writeText(e.link); toast('SoundCloud link copied'); } } catch (err) { /* share cancelled */ } },
     shareText: async (txt) => { try { if (navigator.share) await navigator.share({ text: txt, url: 'https://www.hashevaynu.org' }); else { await navigator.clipboard.writeText(txt); toast('Copied'); } } catch (err) { /* cancelled */ } },
+    copyAddr: async (txt) => { try { await navigator.clipboard.writeText(txt); toast('Address copied'); } catch (err) { toast(txt); } },
     copy: async (txt) => { try { await navigator.clipboard.writeText(txt); toast('Zelle email copied'); } catch (err) { toast(txt); } },
     toast: (m) => toast(m),
     theme: () => { S.theme = { system: 'light', light: 'dark', dark: 'system' }[S.theme]; applyTheme(); persist(); render(); },
