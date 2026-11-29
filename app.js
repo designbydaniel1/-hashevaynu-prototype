@@ -517,10 +517,6 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       ['Announcements & Schedule', 'Join the Hashevaynu WhatsApp group', 'A', '#15803D', 'url', 'https://chat.whatsapp.com/L8jzrAuS89X3wQ9pT5zcR9'],
       ['Daf Yomi WhatsApp', '', 'DY', '#15803D', 'url', 'https://chat.whatsapp.com/GQ7aFSgUHTTI7say5d1Tyc'],
       ['Mishnah Berurah Yomi WhatsApp', '', 'MB', '#15803D', 'url', 'https://chat.whatsapp.com/KDwNUA3REVJI8Jo5Nk3KkG']]],
-    ['Donate', [
-      ['Make a Donation', 'Opens hashevaynu.org', '$', '#C2410C', 'url', 'https://www.hashevaynu.org/donate'],
-      ['Donate with Zelle', 'Tap to copy hashevaynu4u@gmail.com', 'Z', '#6D28D9', 'copy', 'hashevaynu4u@gmail.com'],
-      ['Dedication Opportunities', '', 'D', '#B45309', 'url', 'https://www.hashevaynu.org/dedications']]],
     ['Contact', [
       ['Call', '646-591-7025', 'C', 'var(--accent)', 'url', 'tel:6465917025'],
       ['Email', 'hashevaynu4u@gmail.com', '@', 'var(--accent)', 'url', 'mailto:hashevaynu4u@gmail.com'],
@@ -532,12 +528,56 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       ['Spotify', '', 'SP', '#15803D', 'url', 'https://open.spotify.com/show/27smcGB1c2EglhPtJs7N6X'],
       ['Apple Podcasts', '', 'AP', '#7E22CE', 'url', 'https://podcasts.apple.com/us/podcast/hashevaynu-daf-yomi-shiurims/id1515644306']]]
   ];
+
+  // Donate page, from hashevaynu.org/donate.
+  const DONATE = {
+    zelle: 'hashevaynu4u@gmail.com',
+    paypal: 'https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=DTRNRQ9PSQR7N',
+    zelleRecurring: 'https://www.chase.com/digital/customer-service/helpful-tips/quickpay-zelle/recurring-payments',
+    paypalRecurring: 'https://www.paypal.com/us/smarthelp/article/can-donors-make-recurring-payments-faq4114',
+    sponsor: [['Sponsor the Daf', '$36/week or $100/month'], ['Sponsor Shalosh Seudos', '$250/week'], ['Support our security efforts', '$250/week or $1,000/month']]
+  };
+  screens.donate = () => `<div class="screen grouped"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="donate" style="padding-top:calc(var(--top) - 4px)"><div class="pad">
+    ${backBtn('More')}
+    <h1 class="title" style="margin:4px 0 6px">Donate</h1>
+    <p style="font-size:15px;line-height:21px;color:var(--text2)">Your donation makes you a partner in the important work we do. Hashevaynu is a 501(c)(3) non-profit, and all contributions are 100% tax-deductible (Tax ID 11-3295965).</p>
+
+    <div class="group" style="margin-top:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:#6D28D9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">Z</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:700">Donate with Zelle</div><div style="font-size:13px;color:var(--text2)">Free and immediate</div></div></div>
+      <p style="font-size:14px;line-height:20px;color:var(--text2)">In your bank’s app, send to <b style="color:var(--text)">${DONATE.zelle}</b>.</p>
+      <button class="pill" data-act="copy" data-arg="${DONATE.zelle}" style="height:46px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;justify-content:center">Copy Zelle email</button>
+      <a href="${DONATE.zelleRecurring}" target="_blank" rel="noopener" class="link" style="font-size:14px">How to set up recurring Zelle donations</a>
+    </div>
+
+    <div class="group" style="margin-top:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:12px;background:#003087;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">P</div>
+        <div style="flex:1"><div style="font-size:17px;font-weight:700">Credit card via PayPal</div><div style="font-size:13px;color:var(--text2)">Opens PayPal</div></div></div>
+      <p style="font-size:13px;line-height:18px;color:var(--text2)">PayPal charges Hashevaynu 2.2% + $0.30 per donation, and it can take a few days to reach us.</p>
+      <a href="${DONATE.paypal}" target="_blank" rel="noopener" class="pill" style="height:46px;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;font-weight:700;justify-content:center">Donate with PayPal</a>
+      <a href="${DONATE.paypalRecurring}" target="_blank" rel="noopener" class="link" style="font-size:14px">How to set up recurring PayPal donations</a>
+    </div>
+
+    <h2 class="label" style="margin:22px 4px 8px">Sponsorships</h2>
+    <div class="group">${DONATE.sponsor.map(([t, d]) => `<a class="group-row" href="mailto:${DONATE.zelle}?subject=${encodeURIComponent(t)}"><div style="flex:1"><div style="font-size:16px;font-weight:600">${t}</div><div style="font-size:13px;color:var(--text2)">${d}</div></div>${I.chev}</a>`).join('')}
+      <a class="group-row" href="https://www.hashevaynu.org/dedications" target="_blank" rel="noopener"><div style="flex:1;font-size:16px;font-weight:600">Dedication opportunities</div>${I.chev}</a></div>
+
+    <h2 class="label" style="margin:22px 4px 8px">Questions?</h2>
+    <div class="group">
+      <a class="group-row" href="tel:6465917025"><div style="flex:1"><div style="font-size:16px;font-weight:600">Call Rabbi Zak</div><div style="font-size:13px;color:var(--text2)">646-591-7025</div></div>${I.chev}</a>
+      <a class="group-row" href="mailto:${DONATE.zelle}"><div style="flex:1"><div style="font-size:16px;font-weight:600">Email</div><div style="font-size:13px;color:var(--text2)">${DONATE.zelle}</div></div>${I.chev}</a></div>
+
+    <h2 class="label" style="margin:22px 4px 8px">Our addresses</h2>
+    <div class="group" style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
+      <div><b>Queens</b><br><span style="color:var(--text2)">144-49 72nd Drive, Flushing, NY 11367</span></div>
+      <div><b>Monsey (Business Office)</b><br><span style="color:var(--text2)">44 Olympia Lane, Monsey, NY 10952</span></div></div>
+  </div></div></div>`;
   screens.more = () => `<div class="screen grouped"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="more"><div class="pad">
     <h1 class="title" style="margin-bottom:14px">More</h1>
     ${liveAnnouncements().map((a) => `<div style="margin-bottom:12px">${annTile(a, false)}</div>`).join('')}
-    <a href="https://www.hashevaynu.org/donate" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--accent);color:#fff">
+    <button data-act="go" data-arg="donate" style="width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--accent);color:#fff">
       <div style="width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">${I.heart}</div>
-      <div style="flex:1"><div style="font-size:17px;font-weight:700">Support Hashevaynu</div><div style="font-size:13px;opacity:.88">Sponsor the Daf · $36/week or $100/month</div></div></a>
+      <div style="flex:1"><div style="font-size:17px;font-weight:700">Support Hashevaynu</div><div style="font-size:13px;opacity:.88">Sponsor the Daf · $36/week or $100/month</div></div><span style="opacity:.8">${I.chev}</span></button>
     ${MORE().map(([title, rows]) => `<h2 class="label" style="margin:22px 4px 8px">${title}</h2><div class="group">${rows.map(([t, d, g, bg, act, arg]) => {
       const inner = `<div class="glyph" style="background:${bg}">${g}</div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:500">${esc(t)}</div>${d ? `<div class="row-meta">${esc(d)}</div>` : ''}</div>${I.chev}`;
       if (act === 'switch') return `<div class="group-row">${inner.replace(I.chev, '')}<button class="switch" role="switch" aria-checked="${!!S[arg]}" aria-label="${esc(t)}" data-act="alertSwitch"></button></div>`;
