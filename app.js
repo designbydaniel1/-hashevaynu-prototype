@@ -577,7 +577,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     ${liveAnnouncements().map((a) => `<div style="margin-bottom:12px">${annTile(a, false)}</div>`).join('')}
     <button data-act="go" data-arg="donate" style="width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--accent);color:#fff">
       <div style="width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center">${I.heart}</div>
-      <div style="flex:1"><div style="font-size:17px;font-weight:700">Support Hashevaynu</div><div style="font-size:13px;opacity:.88">Sponsor the Daf · $36/week or $100/month</div></div><span style="opacity:.8">${I.chev}</span></button>
+      <div style="flex:1"><div style="font-size:17px;font-weight:700">Support Hashevaynu</div><div style="font-size:13px;opacity:.88">Partner with us in spreading Torah</div></div><span style="opacity:.8">${I.chev}</span></button>
     ${MORE().map(([title, rows]) => `<h2 class="label" style="margin:22px 4px 8px">${title}</h2><div class="group">${rows.map(([t, d, g, bg, act, arg]) => {
       const inner = `<div class="glyph" style="background:${bg}">${g}</div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:500">${esc(t)}</div>${d ? `<div class="row-meta">${esc(d)}</div>` : ''}</div>${I.chev}`;
       if (act === 'switch') return `<div class="group-row">${inner.replace(I.chev, '')}<button class="switch" role="switch" aria-checked="${!!S[arg]}" aria-label="${esc(t)}" data-act="alertSwitch"></button></div>`;
