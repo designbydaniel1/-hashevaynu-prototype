@@ -208,7 +208,7 @@
             : p > 0 ? `<div class="bar" style="width:120px;margin-top:3px"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}
         </div>
       </button>
-      <button class="icon-btn" style="background:none;color:${saved ? 'var(--save)' : 'var(--tab)'}" data-act="save" data-arg="${e.id}" aria-label="${saved ? 'Remove from Saved' : 'Save for later'}">${I.bookmark(saved)}</button>
+      <button class="icon-btn" style="width:36px;height:36px;margin-right:4px;background:var(--fill);color:var(--accent-text)" data-act="${playing ? 'toggle' : 'play'}" data-arg="${e.id}" aria-label="${playing && S.playing ? 'Pause' : 'Play'} ${esc(e.title)}">${playing && S.playing ? I.pause(16) : I.play(16)}</button>
     </div>`;
   };
 
@@ -229,7 +229,7 @@
   /** Everything uploaded in the last 30 days, newest first. */
   const recentShiurim = () => {
     const cutoff = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-    return (PL ? Object.values(byId) : EP).filter((e) => (e.date || '') >= cutoff).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    return (PL ? Object.values(byId) : EP).filter((e) => (e.date || '') >= cutoff).sort((a, b) => (b.uploaded || b.date || '').localeCompare(a.uploaded || a.date || ''));
   };
 
   // ---------- Announcement tile ----------
