@@ -598,7 +598,6 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
       const inner = `<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:500">${esc(t)}</div>${d ? `<div class="row-meta">${esc(d)}</div>` : ''}</div>${I.chev}`;
       if (act === 'switch') return `<div class="group-row">${inner.replace(I.chev, '')}<button class="switch" role="switch" aria-checked="${!!S[arg]}" aria-label="${esc(t)}" data-act="alertSwitch"></button></div>`;
       return act === 'url' ? `<a class="group-row" href="${esc(arg)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="group-row" data-act="${act}" data-arg="${esc(arg)}">${inner}</button>`; }).join('')}</div>`).join('')}
-    <p class="row-meta" style="margin:22px 4px 0;line-height:18px">Hashevaynu is a 501(c)(3) non-profit. Tax ID 11-3295965. 144-49 72nd Dr, Flushing, NY 11367.</p>
     <p class="row-meta" style="margin:10px 4px 0;line-height:18px">This is a design preview of the Hashevaynu app. Shiurim play from the Hashevaynu SoundCloud feed.</p>
   </div>${searchBtn()}</div></div>`;
 
