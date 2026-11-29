@@ -562,7 +562,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
 
     <div class="group" style="margin-top:18px;padding:16px;display:flex;flex-direction:column;gap:12px">
       <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:17px;font-weight:700">Donate with Zelle</div><div style="font-size:13px;color:var(--text2)">Free and immediate</div></div></div>
-      <p style="font-size:14px;line-height:20px;color:var(--text2)">In your bank’s app, send to <b style="color:var(--text)">${DONATE.zelle}</b>.</p>
+      <p style="font-size:14px;line-height:20px;color:var(--text2)">In your bank’s app, add our email: <b style="color:var(--text)">${DONATE.zelle}</b></p>
       <button class="pill" data-act="copy" data-arg="${DONATE.zelle}" style="height:46px;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;justify-content:center">Copy Zelle email</button>
     </div>
 
