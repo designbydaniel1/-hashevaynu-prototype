@@ -480,7 +480,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
             <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">${esc(l)}</span><span class="row-meta">${esc(sub)}</span></span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--chevron)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>`; }).join('')}</div>` : ''}
       </div>
-      ${other.length ? `<div class="sec-head" style="margin-top:28px"><h2 class="h2">Playlists <span class="muted" style="font-size:15px;font-weight:500">${other.length}</span></h2></div>
+      ${other.length ? `<div class="sec-head" style="margin-top:28px"><h2 class="h2">Playlists <span class="muted" style="font-size:15px;font-weight:500">${other.length}</span></h2><button class="link" data-act="tab" data-arg="series">See all</button></div>
         <div class="hscroll" style="align-items:flex-start">${other.map((p) => plCard(p, 140)).join('')}</div>` : ''}
       ${daf.length ? `<div class="sec-head" style="margin-top:26px"><h2 class="h2">Daf Yomi <span class="muted" style="font-size:15px;font-weight:500">${daf.length}</span></h2><button class="link" data-act="dafMap">Daf map</button></div>
         <div class="hscroll" style="align-items:flex-start">${daf.map((p) => plCard(p, 120)).join('')}</div>` : ''}
