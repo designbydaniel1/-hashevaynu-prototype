@@ -281,8 +281,8 @@
       ${cont.length ? `<div class="sec-head"><h2 class="h2">Continue listening</h2></div>
       <div class="hscroll">${cont.map((e) => `<div style="width:250px;padding:12px;border-radius:16px;background:var(--fill);display:flex;align-items:center;gap:12px">
         ${tile(e, 52)}
-        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span class="mini-title">${esc(e.title.replace(' (Daf Yomi)', ''))}</span>
-          <span class="row-meta">${fmtMin(e.dur - pos(e))} left</span><div class="bar"><i style="width:${Math.round(progress(e) * 100)}%"></i></div></div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-size:15px;line-height:19px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(e.title)}</span>
+          <div class="bar"><i style="width:${Math.round(progress(e) * 100)}%"></i></div></div>
         <button class="icon-btn" style="width:40px;height:40px;background:var(--accent);color:#fff" data-act="play" data-arg="${e.id}" aria-label="Resume ${esc(e.title)}">${I.play(16)}</button>
       </div>`).join('')}</div>` : ''}
       <div class="sec-head"><h2 class="h2">Playlists</h2><button class="link" data-act="tab" data-arg="series">See all${PL ? ' ' + PL.playlists.length : ''}</button></div>
