@@ -264,3 +264,8 @@ img.art { display: block; }
 /* Let a finger drag the sheet down; allow scrolling only when it doesn't fit. */
 .sheet { touch-action: none; user-select: none; }
 .sheet.scrolls { touch-action: pan-y; }
+
+/* Topics: plain tiles with the name and how many shiurim */
+.topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.topic-tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); text-align: left; color: var(--text); }
+.topic-name { font-size: 15px; line-height: 19px; font-weight: 600; }

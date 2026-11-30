@@ -426,6 +426,65 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     </div>`;
   };
 
+  // ---------- Topics: shiurim grouped by subject, from shiur and playlist titles ----------
+  const PARSHIYOS = "bereishis noach lech lecha vayera chayei toldos vayeitzei vayishlach vayeishev mikeitz vayigash vayechi shemos vaera beshalach yisro mishpatim terumah tetzaveh sisa vayakhel pekudei vayikra tzav shemini tazria metzora acharei kedoshim emor behar bechukosai bamidbar naso behaloscha bahaloscha shelach korach chukas balak pinchas matos masei devarim vaeschanan eikev re'eh shoftim seitzei savo nitzavim vayelech haazinu";
+  const TOPICS = [
+    ['parsha', 'Parsha', 'parsha|parshas|\\b(' + PARSHIYOS.split(' ').join('|') + ')\\b'],
+    ['shabbos', 'Shabbos', 'shabbos|shabbat|candle|\\bkiddush\\b|havdal|muktzah|borer|melacha'],
+    ['mussar', 'Mussar & Middos', 'mussar|middos|anger|humil|anava|jealous|chovos halevovos'],
+    ['tefillah', 'Tefillah', 'tefill|pray|siddur|tehillim|davening|shemone|amidah'],
+    ['emunah', 'Emunah & Bitachon', 'emuna|bitachon|trust'],
+    ['pesach', 'Pesach', 'pesach|seder|haggad|chametz|matzah|sefir|omer'],
+    ['kashrus', 'Kashrus', 'basar b|taaruv|kosher|kashr|bishul|meat|milk'],
+    ['yamim-noraim', 'Rosh Hashanah & Yom Kippur', 'rosh hashan|yom kippur|elul|teshuv|shuva|shofar'],
+    ['purim', 'Purim', 'purim|megillah|zachor'],
+    ['chanukah', 'Chanukah', 'chanuk'],
+    ['brachos', 'Brachos', '\\bbrach|beracha|blessing'],
+    ['geulah', 'Moshiach & Geulah', 'moshiach|mashiach|geula|redemption'],
+    ['shavuos', 'Shavuos', 'shavuos|matan torah'],
+    ['sukkos', 'Sukkos', 'sukk|succ|shemini atzeres|simchas torah|lulav|esrog'],
+    ['three-weeks', 'The Three Weeks', 'tisha b|three weeks|nine days|churban']
+  ].map(([id, name, re]) => ({ id, name, re: new RegExp(re, 'i') }));
+  let topicCache = null, topicKey = -1;
+  /** topic id -> [{ e, p }] newest first, worked out once per playlist update. */
+  const topicIndex = () => {
+    const key = PL ? PL.playlists.reduce((n, p) => n + p.eps.length, 0) : 0;
+    if (topicCache && key === topicKey) return topicCache;
+    const out = {}, seen = new Set();
+    (PL ? PL.playlists : []).filter((p) => p.category !== 'daf').forEach((p) => p.eps.forEach((e) => {
+      if (seen.has(e.id)) return; seen.add(e.id);
+      // "moonLight of Emuna" is a series name, not the topic Emunah.
+      const text = (e.title + ' || ' + p.title).replace(/moonlight of emunah?/gi, '');
+      TOPICS.forEach((t) => { if (t.re.test(text)) (out[t.id] = out[t.id] || []).push({ e, p }); });
+    }));
+    Object.values(out).forEach((l) => l.sort((a, b) => (b.e.uploaded || b.e.date || '').localeCompare(a.e.uploaded || a.e.date || '')));
+    topicCache = out; topicKey = key; return out;
+  };
+  const rankedTopics = () => { const idx = topicIndex(); return TOPICS.filter((t) => idx[t.id]).sort((a, b) => idx[b.id].length - idx[a.id].length); };
+  const topicTile = (t) => `<button class="topic-tile" data-act="go" data-arg="topic:${t.id}"><span class="topic-name">${esc(t.name)}</span><span class="row-meta">${topicIndex()[t.id].length.toLocaleString()} shiurim</span></button>`;
+  const topicGrid = (list) => `<div class="topic-grid">${list.map(topicTile).join('')}</div>`;
+  screens.topics = () => `<div class="screen"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="topics" style="padding-top:calc(var(--top) - 4px)">
+    <div class="pad">${backBtn('Series')}<h1 class="title" style="margin:4px 0 4px">Topics</h1><p class="sub" style="margin-bottom:16px">Shiurim grouped by subject, across every playlist</p>${topicGrid(rankedTopics())}</div>
+  </div>${searchBtn()}</div></div>`;
+  screens.topic = (id) => {
+    const t = TOPICS.find((x) => x.id === id) || TOPICS[0];
+    const hits = topicIndex()[t.id] || [];
+    const kinds = [['all', 'All'], ['halacha', 'Halacha'], ['machshava', 'Machshava'], ['yomtov', 'Yomim Tovim'], ['gemara', 'Gemara']].filter(([k]) => k === 'all' || hits.some((h) => h.p.category === k));
+    const f = kinds.some(([k]) => k === S.topicFilter) ? S.topicFilter : 'all';
+    const shown = f === 'all' ? hits : hits.filter((h) => h.p.category === f);
+    const group = (list) => { const m = new Map(); list.forEach((h) => m.set(h.p.id, { p: h.p, n: (m.get(h.p.id) || { n: 0 }).n + 1 })); return [...m.values()].sort((a, b) => b.n - a.n); };
+    const lists = group(shown);
+    return `<div class="screen"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="topic-${t.id}" style="padding-top:calc(var(--top) - 4px)">
+      <div class="pad">${backBtn('Series')}<h1 class="title" style="margin:4px 0 4px">${esc(t.name)}</h1>
+        <p class="sub">${hits.length.toLocaleString()} shiurim · ${group(hits).length} playlists</p>
+        ${kinds.length > 2 ? `<div class="hscroll" style="padding:0;margin-top:14px;gap:8px">${kinds.map(([k, l]) => `<button class="chip" aria-pressed="${f === k}" data-act="topicFilter" data-arg="${k}">${l}</button>`).join('')}</div>` : ''}</div>
+      ${lists.length > 1 ? `<div class="sec-head" style="margin-top:22px"><h2 class="h2">Playlists</h2></div>
+        <div class="hscroll" style="align-items:flex-start">${lists.map(({ p, n }) => `<button data-act="go" data-arg="pl:${p.id}" style="width:120px;display:flex;flex-direction:column;gap:6px;text-align:left">${plTile(p, 120)}<span style="font-size:14px;line-height:18px;font-weight:600">${esc(plName(p))}</span><span class="row-meta" style="margin-top:-4px">${n === p.eps.length ? n + ' shiurim' : n + ' about ' + esc(t.name)}</span></button>`).join('')}</div>` : ''}
+      <div class="sec-head" style="margin-top:22px"><h2 class="h2">Shiurim</h2><span class="row-meta">Newest first</span></div>
+      ${shown.slice(0, 120).map((h) => epRow(h.e)).join('')}
+    </div>${searchBtn()}</div></div>`;
+  };
+
   screens.series = () => PL ? seriesSections() : seriesFallback();
   /** The 5 most recently published playlists, not counting Daf Yomi masechtos. */
   const featured = () => PL.playlists.filter((p) => p.category !== 'daf').slice().sort((a, b) => (b.created || '').localeCompare(a.created || '')).slice(0, 5);
@@ -440,6 +499,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     <div class="pad">${SPEAKERS.map((p) => `<button data-act="go" data-arg="speaker:${p.id}" style="width:100%;display:flex;align-items:center;gap:12px;height:68px;border-bottom:1px solid var(--sep);text-align:left">
       ${p.photo ? `<img src="${p.photo}" alt="" loading="lazy" style="width:48px;height:48px;border-radius:24px;object-fit:cover;flex:none;background:var(--avatar-bg)">` : `<div style="width:48px;height:48px;border-radius:24px;background:var(--avatar-bg);color:var(--icon);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">${p.initials}</div>`}
       <div style="flex:1"><div style="font-size:16px;font-weight:600">${esc(p.name)}</div><div class="row-meta">${esc(p.topics)}</div></div>${I.chev}</button>`).join('')}</div>
+    ${rankedTopics().length ? `<div class="sec-head" style="margin-top:28px"><h2 class="h2">Topics <span class="muted" style="font-size:15px;font-weight:500">${rankedTopics().length}</span></h2><button class="link" data-act="go" data-arg="topics">See all</button></div>
+      <div class="pad">${topicGrid(rankedTopics().slice(0, 6))}</div>` : ''}
   </div>${searchBtn()}</div></div>`;
   screens.section = (id) => { const c = PL && PL.categories.find((x) => x.id === id); if (!c) return seriesFallback();
     return `<div class="screen"><div class="scroll ${S.current ? 'with-mini' : ''}" data-key="section-${id}" style="padding-top:calc(var(--top) - 4px)">
@@ -696,7 +757,8 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
         ['Machshava & Mussar', '#4C3A8C', 'light', 'go', 'section:machshava'], ['Yomim Tovim', '#B4531A', 'flame', 'go', 'section:yomtov'],
         ['Gemara', '#1F5F8B', 'book', 'go', 'section:gemara'], ['Speakers', '#475569', 'voice', 'tab', 'series']];
       return `<div class="browse">${tiles.map(([l, c, g, a, arg]) => `<button class="browse-tile" style="background:${c}" data-act="${a}" data-arg="${arg}">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[g]}</svg><span>${l}</span></button>`).join('')}</div>`;
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[g]}</svg><span>${l}</span></button>`).join('')}</div>`
+        + (rankedTopics().length ? `<h2 class="h2 pad" style="margin:22px 0 10px">Topics</h2><div class="pad">${topicGrid(rankedTopics())}</div>` : '');
     }
     const has = (...xs) => xs.some((x) => String(x).toLowerCase().includes(q));
     const want = (k) => S.scope === 'all' || S.scope === k;
@@ -706,6 +768,10 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     const mas = Object.values(MASECHTOS).filter((m) => has(m.name, 'daf yomi'));
     const eps = (PL ? Object.values(byId) : EP).filter((e) => has(e.title, e.speaker)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     let out = '';
+    const topicHits = S.scope === 'shiurim' ? [] : rankedTopics().filter((t) => has(t.name));
+    if (topicHits.length) {
+      out += `<p class="label" style="margin:8px 16px 4px">Topics</p>` + topicHits.map((t) => `<button data-act="go" data-arg="topic:${t.id}" class="row" style="width:100%;text-align:left"><div class="row-text"><span class="row-title">${esc(t.name)}</span><span class="row-meta">Topic · ${topicIndex()[t.id].length.toLocaleString()} shiurim</span></div>${I.chev}</button>`).join('');
+    }
     if (want('playlists') && realPls.length) {
       out += `<p class="label" style="margin:8px 16px 4px">Playlists</p>` + realPls.slice(0, 12).map((p) => `<button data-act="go" data-arg="pl:${p.id}" class="row" style="width:100%;text-align:left">${plTile(p, 48)}<div class="row-text"><span class="row-title">${esc(plName(p))}</span><span class="row-meta">${esc((PL.categories.find((c) => c.id === p.category) || {}).title)} · ${p.trackCount} shiurim</span></div>${I.chev}</button>`).join('');
     }
@@ -943,6 +1009,7 @@ const dafTabs = (on) => `<div role="tablist" aria-label="Daf" style="display:gri
     searchFor: (q) => { S.query = q; if (route()[0] === 'search') { render(); } else go('search'); },
     scope: (k) => { S.scope = k; render(); },
     clearSearch: () => { S.query = ''; render(); },
+    topicFilter: (k) => { S.topicFilter = k; render(); },
     kbKey: (k) => {
       const q = document.getElementById('q'); if (!q) return;
       if (k === 'del') q.value = q.value.slice(0, -1);
